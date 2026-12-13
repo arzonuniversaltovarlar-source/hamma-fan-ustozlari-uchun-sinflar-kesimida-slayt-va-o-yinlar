@@ -1,0 +1,240 @@
+import { QuizQuestion, TopicData } from '../../types/curriculum';
+
+const chemistryQuizQuestions: QuizQuestion[] = [
+  {
+    id: 'chq1',
+    prompt: { uz: 'Qaysi modda suvda oson eriydi?', ru: 'Какое вещество легко растворяется в воде?', en: 'Which substance dissolves easily in water?' },
+    options: [{ uz: 'Osh tuzi', ru: 'Поваренная соль', en: 'Table salt' }, { uz: 'Daryo qumi', ru: 'Речной песок', en: 'River sand' }, { uz: 'Temir mix', ru: 'Железный гвоздь', en: 'Iron nail' }, { uz: 'Shisha', ru: 'Стекло', en: 'Glass' }],
+    correctIndex: 0,
+    explanation: { uz: 'Tuz suvda erib, shoʻr eritma hosil qiladi.', ru: 'Соль растворяется в воде.', en: 'Salt dissolves completely in water.' },
+  },
+  {
+    id: 'chq2',
+    prompt: { uz: 'Suv necha darajada muzlaydi?', ru: 'При какой температуре замерзает вода?', en: 'At what temperature does water freeze?' },
+    options: [{ uz: '0 °C', ru: '0 °C', en: '0 °C' }, { uz: '50 °C', ru: '50 °C', en: '50 °C' }, { uz: '100 °C', ru: '100 °C', en: '100 °C' }, { uz: '25 °C', ru: '25 °C', en: '25 °C' }],
+    correctIndex: 0,
+    explanation: { uz: 'Toza suv 0 °C haroratda muzga aylanadi.', ru: 'Чистая вода замерзает при 0 °C.', en: 'Pure water freezes at 0 °C.' },
+  },
+  {
+    id: 'chq3',
+    prompt: { uz: 'Qaysi holatdagi modda oʻz shaklini saqlaydi?', ru: 'Вещество в каком состоянии сохраняет форму?', en: 'Which state of matter keeps its own shape?' },
+    options: [{ uz: 'Qattiq', ru: 'Твёрдое', en: 'Solid' }, { uz: 'Suyuq', ru: 'Жидкое', en: 'Liquid' }, { uz: 'Gaz', ru: 'Газообразное', en: 'Gas' }],
+    correctIndex: 0,
+    explanation: { uz: 'Qattiq jismlarning oʻz shakli va hajmi bor.', ru: 'Твёрдые тела сохраняют форму и объём.', en: 'Solids keep both shape and volume.' },
+  },
+  {
+    id: 'chq4',
+    prompt: { uz: 'Suv necha darajada qaynaydi?', ru: 'При какой температуре кипит вода?', en: 'At what temperature does water boil?' },
+    options: [{ uz: '100 °C', ru: '100 °C', en: '100 °C' }, { uz: '0 °C', ru: '0 °C', en: '0 °C' }, { uz: '37 °C', ru: '37 °C', en: '37 °C' }, { uz: '10 °C', ru: '10 °C', en: '10 °C' }],
+    correctIndex: 0,
+    explanation: { uz: 'Suv 100 °C da qaynaydi va bugʻga aylanadi.', ru: 'Вода кипит при 100 °C.', en: 'Water boils at 100 °C.' },
+  },
+  {
+    id: 'chq5',
+    prompt: { uz: 'Nega moy suvning ustiga qalqib chiqadi?', ru: 'Почему масло всплывает на поверхность воды?', en: 'Why does oil float on top of water?' },
+    options: [{ uz: 'Moyning zichligi suvnikidan kam', ru: 'Плотность масла меньше, чем у воды', en: 'Oil is less dense than water' }, { uz: 'Moy issiqroq', ru: 'Масло всегда горячее', en: 'Oil is warmer' }, { uz: 'Suv ruxsat bermaydi', ru: 'Вода отталкивает цвет', en: 'Water dislikes yellow' }],
+    correctIndex: 0,
+    explanation: { uz: 'Zichligi kichik moddalar zichligi katta suyuqlik ustida suzadi.', ru: 'Менее плотное вещество всплывает вверх.', en: 'Less dense liquids float above denser ones.' },
+  },
+  {
+    id: 'chq6',
+    prompt: { uz: 'Qaysi metall xona haroratida suyuq holda boʻladi?', ru: 'Какой металл жидкий при комнатной температуре?', en: 'Which metal is liquid at room temperature?' },
+    options: [{ uz: 'Simob (Hg)', ru: 'Ртуть (Hg)', en: 'Mercury (Hg)' }, { uz: 'Temir', ru: 'Железо', en: 'Iron' }, { uz: 'Alyuminiy', ru: 'Алюминий', en: 'Aluminum' }, { uz: 'Oltin', ru: 'Золото', en: 'Gold' }],
+    correctIndex: 0,
+    explanation: { uz: 'Simob — xona haroratida suyuq boʻladigan yagona metall.', ru: 'Ртуть — единственный металл, жидкий при комнатной температуре.', en: 'Mercury is liquid at room temperature.' },
+  },
+  {
+    id: 'chq7',
+    prompt: { uz: 'Laboratoriya yoki uyda nomaʼlum moddani tatib koʻrish mumkinmi?', ru: 'Можно ли пробовать на вкус неизвестные вещества?', en: 'Should you ever taste an unknown substance?' },
+    options: [{ uz: 'Yoʻq, hech qachon!', ru: 'Нет, это опасно!', en: 'No, never!' }, { uz: 'Ha, ozgina', ru: 'Да, чуть-чуть', en: 'Yes, a little' }, { uz: 'Faqat rangli boʻlsa', ru: 'Если оно красивое', en: 'Only if colorful' }],
+    correctIndex: 0,
+    explanation: { uz: 'Xavfsizlik qoidasi: nomaʼlum moddalarni hech qachon tatib koʻrmang!', ru: 'Главное правило безопасности: незнакомые вещества пробовать нельзя.', en: 'Safety rule: never taste unknown chemicals or substances!' },
+  },
+  {
+    id: 'chq8',
+    prompt: { uz: 'Qattiq muzning suyuq suvga aylanishi qanday jarayon?', ru: 'Как называется переход льда в жидкую воду?', en: 'What do we call solid ice turning into liquid water?' },
+    options: [{ uz: 'Erish (suyuqlanish)', ru: 'Плавление (таяние)', en: 'Melting' }, { uz: 'Muzlash', ru: 'Замерзание', en: 'Freezing' }, { uz: 'Kondensatsiya', ru: 'Конденсация', en: 'Condensation' }],
+    correctIndex: 0,
+    explanation: { uz: 'Qattiq moddaning isib suyuqlikka aylanishi erish deyiladi.', ru: 'Переход из твёрдого состояния в жидкое — таяние (плавление).', en: 'Warming a solid into a liquid is melting.' },
+  },
+];
+
+export const substancesTopic: TopicData = {
+  id: 'chemistry-substances',
+  subjectId: 'chemistry',
+  grades: [7, 8],
+  status: 'ready',
+  title: {
+    uz: 'Moddalar va ularning xossalari',
+    ru: 'Вещества и их свойства',
+    en: 'Substances and Properties',
+  },
+  subtitle: {
+    uz: 'Qattiq, suyuq, gaz holatlari va xavfsiz kuzatishlar',
+    ru: 'Твёрдое, жидкое, газообразное состояния и свойства',
+    en: 'Solids, liquids, gases, and everyday properties',
+  },
+  keywords: {
+    uz: ['kimyo', 'moddalar', 'suv', 'muz', 'bugʻ', 'qattiq', 'suyuq', 'gaz', 'xossalar'],
+    ru: ['химия', 'вещества', 'вода', 'лёд', 'пар', 'твёрдое', 'жидкое', 'газ'],
+    en: ['chemistry', 'substances', 'matter', 'solid', 'liquid', 'gas', 'properties'],
+  },
+  slides: [
+    {
+      id: 'ch-s1',
+      kind: 'title',
+      title: { uz: 'Moddalar va ularning xossalari', ru: 'Вещества и их свойства', en: 'Substances and Properties' },
+      body: {
+        uz: 'Jismlar nimadan yasalgan? Nega shakar shirin, muz esa qattiq?',
+        ru: 'Из чего состоят предметы? Почему сахар сладкий, а вода течёт?',
+        en: 'What are things made of? Why is sugar sweet while ice is hard?',
+      },
+      visual: 'states-of-matter',
+    },
+    {
+      id: 'ch-s2',
+      kind: 'goal',
+      title: { uz: 'Dars maqsadi', ru: 'Цель урока', en: 'Learning goal' },
+      body: {
+        uz: 'Moddalarning 3 holati (qattiq, suyuq, gaz) va xavfsiz xossalarini oʻrganish.',
+        ru: 'Изучить 3 состояния веществ и их главные свойства (цвет, вкус, растворимость).',
+        en: 'Explore the 3 states of matter and everyday properties like solubility.',
+      },
+      visual: 'states-of-matter',
+    },
+    {
+      id: 'ch-s3',
+      kind: 'explanation',
+      title: { uz: 'Moddaning 3 holati', ru: 'Три состояния вещества', en: 'Three states of matter' },
+      body: {
+        uz: 'Qattiq moddalar shaklini saqlaydi (muz, tosh). Suyuqliklar oqadi (suv, sut). Gazlar esa hamma joyni toʻldiradi (havo, bugʻ).',
+        ru: 'Твёрдые тела держат форму (лёд), жидкости текут (вода), а газы заполняют всё пространство (воздух, пар).',
+        en: 'Solids keep their shape (ice), liquids flow (water), and gases spread to fill any container (air, steam).',
+      },
+      highlight: {
+        uz: '🧊 Qattiq → 💧 Suyuq → 💨 Gaz',
+        ru: '🧊 Твёрдое → 💧 Жидкое → 💨 Газ',
+        en: '🧊 Solid → 💧 Liquid → 💨 Gas',
+      },
+      visual: 'states-of-matter',
+    },
+    {
+      id: 'ch-s4',
+      kind: 'example',
+      title: { uz: 'Suv — moʻjizaviy modda', ru: 'Вода — удивительное вещество', en: 'Water can be all three!' },
+      body: {
+        uz: 'Suv sovuqda qattiq muzga (0 °C), xona haroratida suyuq suvga, qaynashda esa (100 °C) bugʻga aylanadi!',
+        ru: 'При 0 °C вода становится твёрдым льдом, а при 100 °C кипит и превращается в газ (пар)!',
+        en: 'At 0 °C water freezes into solid ice, and at 100 °C it boils into invisible steam!',
+      },
+      visual: 'states-of-matter',
+    },
+    {
+      id: 'ch-s5',
+      kind: 'fact',
+      title: { uz: 'Qiziqarli fakt', ru: 'Интересный факт', en: 'Interesting fact' },
+      body: {
+        uz: 'Koʻpchilik moddalar muzlaganda kichrayadi, lekin suv muzlaganda kengayadi — shuning uchun muz suv yuzasida suzib yuradi!',
+        ru: 'Большинство веществ при замерзании сжимаются, а вода расширяется — поэтому лёд плавает на поверхности воды!',
+        en: 'Unlike most substances, water expands when it freezes — that is why ice floats on water!',
+      },
+      visual: 'states-of-matter',
+    },
+    {
+      id: 'ch-s6',
+      kind: 'mini-question',
+      title: { uz: 'Mini savol', ru: 'Мини-вопрос', en: 'Mini question' },
+      body: {
+        uz: 'Bir stakan iliq suvga bir qoshiq tuz solib aralashtirsak nima boʻladi?',
+        ru: 'Что произойдёт, если размешать ложку соли в тёплой воде?',
+        en: 'What happens if you stir a spoonful of salt into warm water?',
+      },
+      miniQuestion: {
+        question: { uz: 'Tuz suvda koʻrinmay qoladimi?', ru: 'Соль исчезнет из виду?', en: 'Does the salt disappear from sight?' },
+        answer: { uz: 'Ha, tuz suvda eriydi va shoʻr eritma hosil qiladi!', ru: 'Да, соль растворяется в воде, образуя раствор!', en: 'Yes, salt dissolves in water to form a clear solution!' },
+      },
+      visual: 'states-of-matter',
+    },
+    {
+      id: 'ch-s7',
+      kind: 'summary',
+      title: { uz: 'Xulosa', ru: 'Итог', en: 'Summary' },
+      body: {
+        uz: 'Moddalarni shakli, rangi, eruvchanligi va holatiga koʻra ajrata olamiz. Keling, oʻyinlarni boshlaymiz!',
+        ru: 'Мы различаем вещества по состоянию и свойствам. Переходим к играм!',
+        en: 'We can identify substances by their state and properties. Let’s play!',
+      },
+      visual: 'states-of-matter',
+    },
+  ],
+  games: [
+    {
+      id: 'ch-drag-sort',
+      type: 'drag-sort',
+      title: { uz: 'Qattiq, suyuq yoki gaz?', ru: 'Твёрдое, жидкое или газ?', en: 'Solid, liquid, or gas?' },
+      instruction: {
+        uz: 'Moddalarni uchta holat savatiga ajrating.',
+        ru: 'Разложите вещества по трём состояниям.',
+        en: 'Sort each substance into Solid, Liquid, or Gas.',
+      },
+      baskets: [
+        { id: 'solid', label: { uz: 'Qattiq 🧊', ru: 'Твёрдое 🧊', en: 'Solid 🧊' }, color: '#4F5DFF' },
+        { id: 'liquid', label: { uz: 'Suyuq 💧', ru: 'Жидкое 💧', en: 'Liquid 💧' }, color: '#0284C7' },
+        { id: 'gas', label: { uz: 'Gaz 💨', ru: 'Газ 💨', en: 'Gas 💨' }, color: '#9333EA' },
+      ],
+      sortCards: [
+        { id: 'sc1', label: { uz: 'Muz boʻlagi', ru: 'Кубик льда', en: 'Ice cube' }, basketId: 'solid', explanation: { uz: 'Muz — suvning qattiq holati.', ru: 'Лёд — твёрдое состояние воды.', en: 'Ice is frozen solid water.' } },
+        { id: 'sc2', label: { uz: 'Temir mix', ru: 'Железный гвоздь', en: 'Iron nail' }, basketId: 'solid', explanation: { uz: 'Temir qattiq va shaklini saqlaydi.', ru: 'Железо держит форму.', en: 'Iron is a solid metal.' } },
+        { id: 'sc3', label: { uz: 'Shakar donasi', ru: 'Кристалл сахара', en: 'Sugar cube' }, basketId: 'solid', explanation: { uz: 'Shakar qattiq kristall modda.', ru: 'Сахар — твёрдое кристаллическое вещество.', en: 'Sugar crystals are solid.' } },
+        { id: 'sc4', label: { uz: 'Ichimlik suvi', ru: 'Питьевая вода', en: 'Drinking water' }, basketId: 'liquid', explanation: { uz: 'Suv oqadi va idish shaklini oladi.', ru: 'Вода течёт и принимает форму сосуда.', en: 'Water is a liquid that flows.' } },
+        { id: 'sc5', label: { uz: 'Sut', ru: 'Молоко', en: 'Milk' }, basketId: 'liquid', explanation: { uz: 'Sut — suyuq modda.', ru: 'Молоко — жидкость.', en: 'Milk is a liquid.' } },
+        { id: 'sc6', label: { uz: 'Oʻsimlik yogʻi', ru: 'Растительное масло', en: 'Cooking oil' }, basketId: 'liquid', explanation: { uz: 'Yogʻ oquvchan suyuqlik.', ru: 'Масло — текучая жидкость.', en: 'Oil is a liquid.' } },
+        { id: 'sc7', label: { uz: 'Suv bugʻi', ru: 'Водяной пар', en: 'Water steam' }, basketId: 'gas', explanation: { uz: 'Bugʻ — suvning gaz holati.', ru: 'Пар — газообразная вода.', en: 'Steam is water in gas form.' } },
+        { id: 'sc8', label: { uz: 'Kislorod (havo)', ru: 'Кислород (воздух)', en: 'Oxygen (air)' }, basketId: 'gas', explanation: { uz: 'Havo — gazlar aralashmasi.', ru: 'Воздух состоит из газов.', en: 'Air is a mixture of gases.' } },
+        { id: 'sc9', label: { uz: 'Shar ichidagi geliy', ru: 'Гелий в шарике', en: 'Helium in balloon' }, basketId: 'gas', explanation: { uz: 'Geliy — havodan yengil gaz.', ru: 'Гелий — лёгкий газ.', en: 'Helium is a lightweight gas.' } },
+      ],
+    },
+    {
+      id: 'ch-match-pairs',
+      type: 'match-pairs',
+      title: { uz: 'Modda va xossasi', ru: 'Вещество и свойство', en: 'Match substance & property' },
+      instruction: {
+        uz: 'Moddani unga xos xususiyat bilan juftlang.',
+        ru: 'Соедините вещество с его главным свойством.',
+        en: 'Match each substance with its property.',
+      },
+      pairs: [
+        { id: 'cp1', left: { uz: 'Shakar', ru: 'Сахар', en: 'Sugar' }, right: { uz: 'Shirin va suvda eriydi', ru: 'Сладкий и растворяется', en: 'Sweet & soluble in water' } },
+        { id: 'cp2', left: { uz: 'Tuz', ru: 'Соль', en: 'Table salt' }, right: { uz: 'Shoʻr va suvda eriydi', ru: 'Солёная и растворяется', en: 'Salty & dissolves in water' } },
+        { id: 'cp3', left: { uz: 'Temir', ru: 'Железо', en: 'Iron' }, right: { uz: 'Magnitga tortiladi', ru: 'Притягивается магнитом', en: 'Attracted by magnets' } },
+        { id: 'cp4', left: { uz: 'Shisha', ru: 'Стекло', en: 'Glass' }, right: { uz: 'Shaffof va moʻrt', ru: 'Прозрачное и хрупкое', en: 'Transparent & fragile' } },
+        { id: 'cp5', left: { uz: 'Rezina', ru: 'Резина', en: 'Rubber' }, right: { uz: 'Egiluvchan va choʻziluvchan', ru: 'Гибкая и упругая', en: 'Flexible & stretchy' } },
+        { id: 'cp6', left: { uz: 'Qum', ru: 'Песок', en: 'Sand' }, right: { uz: 'Suvda erimaydi', ru: 'Не растворяется в воде', en: 'Does not dissolve in water' } },
+        { id: 'cp7', left: { uz: 'Mis sim', ru: 'Медная проволока', en: 'Copper wire' }, right: { uz: 'Elektr tokini oʻtkazadi', ru: 'Проводит электричество', en: 'Conducts electricity' } },
+        { id: 'cp8', left: { uz: 'Muz', ru: 'Лёд', en: 'Ice' }, right: { uz: 'Issiqda eriydi', ru: 'Тает в тепле', en: 'Melts when warmed' } },
+      ],
+    },
+    {
+      id: 'ch-quiz-race',
+      type: 'quiz-race',
+      title: { uz: 'Kimyo viktorinasi', ru: 'Химическая викторина', en: 'Chemistry quiz race' },
+      instruction: {
+        uz: 'Moddalar haqidagi savollarga javob bering!',
+        ru: 'Отвечайте на вопросы о веществах и их свойствах!',
+        en: 'Answer questions about substances and matter!',
+      },
+      quizQuestions: chemistryQuizQuestions,
+    },
+    {
+      id: 'ch-tug-of-war',
+      type: 'tug-of-war',
+      title: { uz: 'Arqon tortish: Kimyo', ru: 'Перетягивание каната: Химия', en: 'Tug of war: Chemistry' },
+      instruction: {
+        uz: 'Moddalar haqidagi savollarga javob berib arqonni torting!',
+        ru: 'Отвечайте на вопросы по химии и тяните канат!',
+        en: 'Answer chemistry questions to pull the rope!',
+      },
+      quizQuestions: chemistryQuizQuestions,
+    },
+  ],
+};

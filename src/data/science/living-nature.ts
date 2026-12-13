@@ -1,0 +1,291 @@
+import { QuizQuestion, TopicData } from '../../types/curriculum';
+
+const livingNatureQuizQuestions: QuizQuestion[] = [
+  {
+    id: 'lnq1',
+    prompt: { uz: 'Qaysi qatorda faqat tirik tabiat berilgan?', ru: 'Где указана только живая природа?', en: 'Which group contains only living things?' },
+    options: [{ uz: 'Lola, burgut, ari', ru: 'Тюльпан, орёл, пчела', en: 'Tulip, eagle, bee' }, { uz: 'Tosh, bulut, qum', ru: 'Камень, облако, песок', en: 'Rock, cloud, sand' }, { uz: 'Suv, havo, temir', ru: 'Вода, воздух, железо', en: 'Water, air, iron' }],
+    correctIndex: 0,
+    explanation: { uz: 'Lola, burgut va ari nafas oladi, oʻsadi va koʻpayadi.', ru: 'Тюльпан, орёл и пчела — живые организмы.', en: 'Tulips, eagles, and bees are all alive.' },
+  },
+  {
+    id: 'lnq2',
+    prompt: { uz: 'Oʻsimlik suvni qaysi qismi orqali yutadi?', ru: 'Какой частью растение впитывает воду?', en: 'Which plant part absorbs water from soil?' },
+    options: [{ uz: 'Ildiz', ru: 'Корень', en: 'Roots' }, { uz: 'Gulbarg', ru: 'Лепесток', en: 'Petal' }, { uz: 'Urugʻ', ru: 'Семя', en: 'Seed' }],
+    correctIndex: 0,
+    explanation: { uz: 'Ildiz tuproqdan suv va mineral moddalarni soʻrib oladi.', ru: 'Корень впитывает воду и минералы из почвы.', en: 'Roots draw water and minerals from soil.' },
+  },
+  {
+    id: 'lnq3',
+    prompt: { uz: 'Baliqlar suv ostida nima bilan nafas oladi?', ru: 'Чем дышат рыбы под водой?', en: 'How do fish breathe underwater?' },
+    options: [{ uz: 'Jabralari bilan', ru: 'Жабрами', en: 'With gills' }, { uz: 'Qanotlari bilan', ru: 'Плавниками', en: 'With fins' }, { uz: 'Dumi bilan', ru: 'Хвостом', en: 'With tails' }],
+    correctIndex: 0,
+    explanation: { uz: 'Jabralar suvda erigan kislorodni ajratib oladi.', ru: 'Жабры извлекают кислород из воды.', en: 'Gills extract dissolved oxygen from water.' },
+  },
+  {
+    id: 'lnq4',
+    prompt: { uz: 'Qaysi gaz tirik organizmlar nafas olishi uchun zarur?', ru: 'Какой газ нужен для дыхания большинству организмов?', en: 'Which gas do animals need to breathe?' },
+    options: [{ uz: 'Kislorod', ru: 'Кислород', en: 'Oxygen' }, { uz: 'Geliy', ru: 'Гелий', en: 'Helium' }, { uz: 'Neft', ru: 'Нефть', en: 'Oil' }],
+    correctIndex: 0,
+    explanation: { uz: 'Kislorod nafas olish va energiya olish uchun zarur.', ru: 'Кислород необходим для дыхания.', en: 'Oxygen keeps cells energized.' },
+  },
+  {
+    id: 'lnq5',
+    prompt: { uz: 'Hasharotlarning nechta oyogʻi boʻladi?', ru: 'Сколько ног у насекомых?', en: 'How many legs do insects have?' },
+    options: [{ uz: '6 ta', ru: '6', en: '6' }, { uz: '8 ta', ru: '8', en: '8' }, { uz: '4 ta', ru: '4', en: '4' }],
+    correctIndex: 0,
+    explanation: { uz: 'Barcha hasharotlarda (ari, kapalak, chumoli) 6 ta oyoq bor.', ru: 'У всех насекомых 6 ног (у пауков — 8).', en: 'All insects have 6 legs (spiders have 8).' },
+  },
+  {
+    id: 'lnq6',
+    prompt: { uz: 'Oʻsimlik ozuqa tayyorlash jarayoni qanday ataladi?', ru: 'Как называется процесс питания растений на свету?', en: 'What is the process where plants make food using sunlight?' },
+    options: [{ uz: 'Fotosintez', ru: 'Фотосинтез', en: 'Photosynthesis' }, { uz: 'Bugʻlanish', ru: 'Испарение', en: 'Evaporation' }, { uz: 'Muzlash', ru: 'Замерзание', en: 'Freezing' }],
+    correctIndex: 0,
+    explanation: { uz: 'Fotosintez quyosh nuri yordamida barglarda kechadi.', ru: 'Фотосинтез происходит в зелёных листьях на свету.', en: 'Photosynthesis happens in green leaves.' },
+  },
+  {
+    id: 'lnq7',
+    prompt: { uz: 'Qaysi hayvon sutemizuvchilar sinfiga kiradi?', ru: 'Какое животное относится к млекопитающим?', en: 'Which animal is a mammal?' },
+    options: [{ uz: 'Delfin', ru: 'Дельфин', en: 'Dolphin' }, { uz: 'Toshbaqa', ru: 'Черепаха', en: 'Turtle' }, { uz: 'Qurbaqa', ru: 'Лягушка', en: 'Frog' }],
+    correctIndex: 0,
+    explanation: { uz: 'Delfin suvda yashasa ham sutemizuvchi va oʻpka bilan nafas oladi!', ru: 'Дельфин — морское млекопитающее, дышит лёгкими.', en: 'Dolphins are mammals that breathe air!' },
+  },
+  {
+    id: 'lnq8',
+    prompt: { uz: 'Tabiatni asrash uchun nima qilish kerak?', ru: 'Как помочь природе оставаться чистой?', en: 'How can we protect nature?' },
+    options: [{ uz: 'Daraxt ekish va suvni tejash', ru: 'Сажать деревья и беречь воду', en: 'Plant trees and save water' }, { uz: 'Chiqindi tashlash', ru: 'Бросать мусор', en: 'Litter outdoors' }, { uz: 'Gullarni uzish', ru: 'Рвать все цветы', en: 'Pick wild flowers' }],
+    correctIndex: 0,
+    explanation: { uz: 'Har bir kichik yaxshi ish sayyoramizni asraydi.', ru: 'Забота о растениях и воде бережёт нашу планету.', en: 'Caring for plants and water protects Earth.' },
+  },
+];
+
+export const livingNatureTopic: TopicData = {
+  id: 'science-living-nature',
+  subjectId: 'science',
+  grades: [0, 1, 2, 3, 4],
+  status: 'ready',
+  title: {
+    uz: 'Tirik tabiat',
+    ru: 'Живая природа',
+    en: 'Living Nature',
+  },
+  subtitle: {
+    uz: 'Oʻsimliklar, hayvonlar va jonsiz tabiat farqlari',
+    ru: 'Растения, животные и отличия от неживой природы',
+    en: 'Plants, animals, and what makes something alive',
+  },
+  keywords: {
+    uz: ['tirik tabiat', 'tabiiy fan', 'oʻsimlik', 'hayvon', 'jonsiz', 'ekologiya'],
+    ru: ['живая природа', 'естествознание', 'растения', 'животные', 'неживая'],
+    en: ['living nature', 'science', 'plants', 'animals', 'nonliving', 'biology'],
+  },
+  slides: [
+    {
+      id: 'ln-s1',
+      kind: 'title',
+      title: { uz: 'Tirik tabiat', ru: 'Живая природа', en: 'Living Nature' },
+      body: {
+        uz: 'Atrofimizdagi olam tirik va jonsiz tabiatdan tashkil topgan.',
+        ru: 'Мир вокруг нас состоит из живой и неживой природы.',
+        en: 'The world around us is made of living and non-living things.',
+      },
+      visual: 'living-nature',
+    },
+    {
+      id: 'ln-s2',
+      kind: 'goal',
+      title: { uz: 'Dars maqsadi', ru: 'Цель урока', en: 'Learning goal' },
+      body: {
+        uz: 'Tirik organizmlarning 5 ta asosiy belgisini bilish va ularni jonsiz jismlardan ajratish.',
+        ru: 'Узнать 5 признаков живых организмов и отличать их от неживой природы.',
+        en: 'Learn the key signs of living things and separate them from non-living things.',
+      },
+      visual: 'living-nature',
+    },
+    {
+      id: 'ln-s3',
+      kind: 'explanation',
+      title: { uz: 'Tirik organizm belgilari', ru: 'Признаки живого', en: 'Signs of life' },
+      body: {
+        uz: 'Tirik mavjudotlar nafas oladi, oziqlanadi, oʻsadi, harakatlanadi (yoki yorugʻlikka intiladi) va koʻpayadi.',
+        ru: 'Живые организмы дышат, питаются, растут, развиваются и дают потомство.',
+        en: 'Living things breathe, take in nutrients/food, grow, respond, and reproduce.',
+      },
+      highlight: {
+        uz: '🌱 Oʻsadi · 💨 Nafas oladi · 🍎 Oziqlanadi',
+        ru: '🌱 Растёт · 💨 Дышит · 🍎 Питается',
+        en: '🌱 Grows · 💨 Breathes · 🍎 Feeds',
+      },
+      visual: 'living-nature',
+    },
+    {
+      id: 'ln-s4',
+      kind: 'example',
+      title: { uz: 'Tirik va jonsiz misollar', ru: 'Примеры живой и неживой природы', en: 'Living vs Non-living examples' },
+      body: {
+        uz: 'Daraxt, qush, kapalak va qoʻziqorin — tirik. Tosh, suv, quyosh va qum esa — jonsiz tabiat.',
+        ru: 'Дерево, птица, бабочка и гриб — живые. Камень, вода, солнце и песок — неживая природа.',
+        en: 'Trees, birds, butterflies, and mushrooms are alive. Rocks, water, the Sun, and sand are non-living.',
+      },
+      visual: 'living-nature',
+    },
+    {
+      id: 'ln-s5',
+      kind: 'fact',
+      title: { uz: 'Qiziqarli fakt', ru: 'Интересный факт', en: 'Interesting fact' },
+      body: {
+        uz: 'Oʻsimliklar yorugʻlikda barglari orqali havodagi karbonat angidridni yutib, biz nafas oladigan kislorodni ishlab chiqaradi!',
+        ru: 'Растения на свету поглощают углекислый газ и выделяют кислород, которым мы дышим!',
+        en: 'In sunlight, green plants take in carbon dioxide and release fresh oxygen that we breathe!',
+      },
+      visual: 'living-nature',
+    },
+    {
+      id: 'ln-s6',
+      kind: 'mini-question',
+      title: { uz: 'Mini savol', ru: 'Мини-вопрос', en: 'Mini question' },
+      body: {
+        uz: 'Daryodagi suv oqib harakatlanadi. Xoʻsh, suv tirik tabiatga kiradimi?',
+        ru: 'Вода в реке течёт и движется. Является ли вода живой природой?',
+        en: 'River water flows and moves. Does that make water a living organism?',
+      },
+      miniQuestion: {
+        question: { uz: 'Suv oʻsadimi yoki koʻpayadimi?', ru: 'Растёт ли вода и размножается ли она?', en: 'Does water grow or reproduce?' },
+        answer: { uz: 'Yoʻq, suv jonsiz tabiatdir, lekin barcha tirik mavjudotlar uchun zarur!', ru: 'Нет, вода — неживая природа, но она нужна всему живому!', en: 'No! Water is non-living, though all living things depend on it.' },
+      },
+      visual: 'living-nature',
+    },
+    {
+      id: 'ln-s7',
+      kind: 'summary',
+      title: { uz: 'Xulosa', ru: 'Итог', en: 'Summary' },
+      body: {
+        uz: 'Tirik va jonsiz tabiat bir-biri bilan chambarchas bogʻliq. Endi oʻyinlarga oʻtamiz!',
+        ru: 'Живая и неживая природа тесно связаны. Переходим к играм!',
+        en: 'Living and non-living nature work together. Let’s play the science games!',
+      },
+      visual: 'living-nature',
+    },
+  ],
+  games: [
+    {
+      id: 'ln-drag-sort',
+      type: 'drag-sort',
+      title: { uz: 'Tirik va jonsiz tabiat', ru: 'Живая и неживая природа', en: 'Living vs Non-living' },
+      instruction: {
+        uz: 'Har bir obyekt tirikmi yoki jonsizmi — mos savatga ajrating.',
+        ru: 'Распределите объекты по корзинам: живая и неживая природа.',
+        en: 'Sort each item into Living or Non-living.',
+      },
+      baskets: [
+        { id: 'living', label: { uz: 'Tirik tabiat', ru: 'Живая природа', en: 'Living' }, color: '#16A34A' },
+        { id: 'nonliving', label: { uz: 'Jonsiz tabiat', ru: 'Неживая природа', en: 'Non-living' }, color: '#0284C7' },
+      ],
+      sortCards: [
+        { id: 'lc1', label: { uz: '🌳 Daraxt', ru: '🌳 Дерево', en: '🌳 Tree' }, basketId: 'living', explanation: { uz: 'Daraxt oʻsadi va nafas oladi.', ru: 'Дерево растёт и дышит.', en: 'Trees grow and breathe.' } },
+        { id: 'lc2', label: { uz: '🦋 Kapalak', ru: '🦋 Бабочка', en: '🦋 Butterfly' }, basketId: 'living', explanation: { uz: 'Kapalak tirik hasharot.', ru: 'Бабочка — живое существо.', en: 'A butterfly is a living insect.' } },
+        { id: 'lc3', label: { uz: '🍄 Qoʻziqorin', ru: '🍄 Гриб', en: '🍄 Mushroom' }, basketId: 'living', explanation: { uz: 'Qoʻziqorin oʻsadi va koʻpayadi.', ru: 'Грибы растут и размножаются.', en: 'Fungi grow and reproduce.' } },
+        { id: 'lc4', label: { uz: '🐟 Baliq', ru: '🐟 Рыба', en: '🐟 Fish' }, basketId: 'living', explanation: { uz: 'Baliq suvda nafas oladi va oziqlanadi.', ru: 'Рыба дышит жабрами и питается.', en: 'Fish breathe and eat.' } },
+        { id: 'lc5', label: { uz: '🌻 Kungaboqar', ru: '🌻 Подсолнух', en: '🌻 Sunflower' }, basketId: 'living', explanation: { uz: 'Kungaboqar quyoshga qarab oʻsadi.', ru: 'Подсолнух растёт и тянется к солнцу.', en: 'Sunflowers grow and follow sunlight.' } },
+        { id: 'lc6', label: { uz: '🪨 Tosh', ru: '🪨 Камень', en: '🪨 Rock' }, basketId: 'nonliving', explanation: { uz: 'Tosh nafas olmaydi va oʻsmaydi.', ru: 'Камень не дышит и не растёт.', en: 'Rocks do not breathe or grow.' } },
+        { id: 'lc7', label: { uz: '💧 Suv', ru: '💧 Вода', en: '💧 Water' }, basketId: 'nonliving', explanation: { uz: 'Suv — jonsiz tabiat manbai.', ru: 'Вода относится к неживой природе.', en: 'Water is non-living.' } },
+        { id: 'lc8', label: { uz: '☀️ Quyosh', ru: '☀️ Солнце', en: '☀️ Sun' }, basketId: 'nonliving', explanation: { uz: 'Quyosh — yulduz, jonsiz tabiat.', ru: 'Солнце — звезда, неживая природа.', en: 'The Sun is a non-living star.' } },
+        { id: 'lc9', label: { uz: '☁️ Bulut', ru: '☁️ Облако', en: '☁️ Cloud' }, basketId: 'nonliving', explanation: { uz: 'Bulut suv tomchilaridan iborat.', ru: 'Облако состоит из капелек воды.', en: 'Clouds are made of tiny water droplets.' } },
+        { id: 'lc10', label: { uz: '🏜️ Qum', ru: '🏜️ Песок', en: '🏜️ Sand' }, basketId: 'nonliving', explanation: { uz: 'Qum jonsiz mineral zarrachalari.', ru: 'Песок — неживое вещество.', en: 'Sand is made of tiny mineral grains.' } },
+      ],
+    },
+    {
+      id: 'ln-true-false',
+      type: 'true-false',
+      title: { uz: 'Toʻgʻri yoki notoʻgʻri', ru: 'Правда или ложь', en: 'True or false swipe' },
+      instruction: {
+        uz: 'Fikr toʻgʻri boʻlsa oʻngga, notoʻgʻri boʻlsa chapga suring!',
+        ru: 'Смахните вправо, если правда, и влево, если ложь!',
+        en: 'Swipe right for True or left for False!',
+      },
+      trueFalseItems: [
+        {
+          id: 'lntf1',
+          statement: { uz: 'Oʻsimliklar ham tirik tabiatga kiradi.', ru: 'Растения относятся к живой природе.', en: 'Plants belong to living nature.' },
+          isTrue: true,
+          explanation: { uz: 'Albatta! Oʻsimliklar oʻsadi, nafas oladi va oziqlanadi.', ru: 'Верно! Растения растут, дышат и питаются.', en: 'Yes! Plants grow, breathe, and make food.' },
+        },
+        {
+          id: 'lntf2',
+          statement: { uz: 'Toshlar yomgʻirdan keyin oʻsib kattalashadi.', ru: 'Камни растут после дождя.', en: 'Rocks grow bigger after rain.' },
+          isTrue: false,
+          explanation: { uz: 'Toshlar jonsiz, ular oʻsmaydi.', ru: 'Камни неживые и не умеют расти.', en: 'Rocks are non-living and do not grow.' },
+        },
+        {
+          id: 'lntf3',
+          statement: { uz: 'Barcha tirik organizmlar suvga muhtoj.', ru: 'Всем живым организмам нужна вода.', en: 'All living organisms need water.' },
+          isTrue: true,
+          explanation: { uz: 'Suvsiz hayot boʻlishi mumkin emas.', ru: 'Без воды живые существа не могут жить.', en: 'Water is essential for every living thing.' },
+        },
+        {
+          id: 'lntf4',
+          statement: { uz: 'Oʻsimliklar bizga kislorod beradi.', ru: 'Растения выделяют кислород.', en: 'Green plants release oxygen.' },
+          isTrue: true,
+          explanation: { uz: 'Yashil barglar yorugʻlikda kislorod ishlab chiqaradi.', ru: 'Зелёные листья на свету выделяют кислород.', en: 'Green leaves produce oxygen in sunlight.' },
+        },
+        {
+          id: 'lntf5',
+          statement: { uz: 'Bulutlar nafas oladi va ovqat yeydi.', ru: 'Облака дышат и едят.', en: 'Clouds breathe and eat food.' },
+          isTrue: false,
+          explanation: { uz: 'Bulut — jonsiz tabiat hodisasi.', ru: 'Облака — это неживая природа.', en: 'Clouds are non-living water vapor.' },
+        },
+        {
+          id: 'lntf6',
+          statement: { uz: 'Qushlar tuxum qoʻyish orqali koʻpayadi.', ru: 'Птицы размножаются, откладывая яйца.', en: 'Birds reproduce by laying eggs.' },
+          isTrue: true,
+          explanation: { uz: 'Koʻpayish — tirik mavjudotlarning muhim belgisi.', ru: 'Размножение — главный признак живой природы.', en: 'Reproduction is a key sign of life.' },
+        },
+        {
+          id: 'lntf7',
+          statement: { uz: 'Quyosh nuri oʻsimliklar oʻsishi uchun kerak.', ru: 'Солнечный свет нужен растениям для роста.', en: 'Plants need sunlight to grow.' },
+          isTrue: true,
+          explanation: { uz: 'Quyosh nuri yordamida oʻsimlik oʻziga ozuqa tayyorlaydi.', ru: 'На свету растения создают питательные вещества.', en: 'Sunlight powers photosynthesis in leaves.' },
+        },
+        {
+          id: 'lntf8',
+          statement: { uz: 'Yogʻoch stul — tirik organizm.', ru: 'Деревянный стул — живой организм.', en: 'A wooden chair is a living organism.' },
+          isTrue: false,
+          explanation: { uz: 'Stul daraxtdan yasalgan buyum, u endi oʻsmaydi.', ru: 'Стул — предмет из древесины, он не живой.', en: 'A chair is a non-living object made from wood.' },
+        },
+      ],
+    },
+    {
+      id: 'ln-quiz-race',
+      type: 'quiz-race',
+      title: { uz: 'Tabiat poygasi', ru: 'Гонка по природе', en: 'Nature quiz race' },
+      instruction: {
+        uz: 'Toʻgʻri javobni tanlang!',
+        ru: 'Выберите правильный ответ!',
+        en: 'Pick the correct science answer!',
+      },
+      quizQuestions: livingNatureQuizQuestions,
+    },
+    {
+      id: 'ln-snake-quiz',
+      type: 'snake-quiz',
+      title: { uz: 'Iloncha: Tirik tabiat', ru: 'Змейка: Живая природа', en: 'Snake quiz: Living nature' },
+      instruction: {
+        uz: 'Ilonchani boshqarib toʻgʻri javob olmasini yeng!',
+        ru: 'Управляйте змейкой и съешьте правильный ответ!',
+        en: 'Steer the snake to eat the right nature answer!',
+      },
+      quizQuestions: livingNatureQuizQuestions,
+    },
+    {
+      id: 'ln-build-house',
+      type: 'build-house',
+      title: { uz: 'Uy qurish: Tabiat', ru: 'Построй дом: Природа', en: 'Build a house: Nature' },
+      instruction: {
+        uz: 'Savollarga toʻgʻri javob berib tabiat qoʻynida uy quring!',
+        ru: 'Отвечайте на вопросы о природе и стройте дом!',
+        en: 'Answer nature questions to build a house!',
+      },
+      quizQuestions: livingNatureQuizQuestions,
+    },
+  ],
+};

@@ -1,0 +1,130 @@
+import { QuizQuestion, TopicData } from '../../types/curriculum';
+
+const russianDialogsQuiz: QuizQuestion[] = [
+  {
+    id: 'rdq1',
+    prompt: { uz: 'Ertalab uchrashganda qaysi ibora aytiladi?', ru: 'Что говорят при встрече утром?', en: 'Which Russian phrase means "Good morning!"?' },
+    options: [{ uz: 'Доброе утро!', ru: 'Доброе утро!', en: 'Доброе утро!' }, { uz: 'Спокойной ночи!', ru: 'Спокойной ночи!', en: 'Спокойной ночи!' }, { uz: 'До завтра!', ru: 'До завтра!', en: 'До завтра!' }],
+    correctIndex: 0,
+    explanation: { uz: '«Доброе утро!» — «Xayrli tong!» degani.', ru: 'Утром желают «Доброе утро!».', en: '«Доброе утро!» means Good morning.' },
+  },
+  {
+    id: 'rdq2',
+    prompt: { uz: '«Меня зовут Али» jumlasi nimani bildiradi?', ru: 'Что сообщает фраза «Меня зовут Али»?', en: 'What does «Меня зовут Али» mean?' },
+    options: [{ uz: 'Mening ismim Ali', ru: 'Представление своего имени', en: 'My name is Ali' }, { uz: 'Men 8 yoshdaman', ru: 'Возраст человека', en: 'I am 8 years old' }, { uz: 'Mening ukam bor', ru: 'Рассказ о брате', en: 'I have a brother' }],
+    correctIndex: 0,
+    explanation: { uz: '«Меня зовут...» — oʻz ismini tanishtirish iborasi.', ru: 'Фраза для знакомства и представления имени.', en: '«Меня зовут...» introduces your name.' },
+  },
+  {
+    id: 'rdq3',
+    prompt: { uz: '«Бабушка» soʻzining maʼnosi nima?', ru: 'Кто такая «бабушка» в семье?', en: 'Who is «бабушка»?' },
+    options: [{ uz: 'Buvi', ru: 'Мама мамы или папы', en: 'Grandmother' }, { uz: 'Opa', ru: 'Старшая сестра', en: 'Sister' }, { uz: 'Xola', ru: 'Тётя', en: 'Aunt' }],
+    correctIndex: 0,
+    explanation: { uz: 'Бабушка — buvi, Дедушка — bobo.', ru: 'Бабушка — старшая женщина в семье.', en: 'Бабушка = grandmother.' },
+  },
+  {
+    id: 'rdq4',
+    prompt: { uz: '«Сколько тебе лет?» savoliga qaysi javob mos?', ru: 'Какой ответ подходит к вопросу «Сколько тебе лет?»?', en: 'Which answer matches «Сколько тебе лет?»?' },
+    options: [{ uz: 'Мне десять лет', ru: 'Мне десять лет', en: 'Мне десять лет' }, { uz: 'Я в школе', ru: 'Я в школе', en: 'Я в школе' }, { uz: 'Спасибо, хорошо', ru: 'Спасибо, хорошо', en: 'Спасибо, хорошо' }],
+    correctIndex: 0,
+    explanation: { uz: '«Мне десять лет» — «Men oʻn yoshdaman».', ru: 'Возраст выражается конструкцией «Мне ... лет/года».', en: '«Мне десять лет» = I am ten years old.' },
+  },
+  {
+    id: 'rdq5',
+    prompt: { uz: '«Большой дом» birikmasi nimani anglatadi?', ru: 'Какое прилагательное описывает размер в «Большой дом»?', en: 'What does «Большой дом» mean?' },
+    options: [{ uz: 'Katta uy', ru: 'Дом крупного размера', en: 'A big house' }, { uz: 'Kichik koʻcha', ru: 'Маленькая улица', en: 'A small street' }, { uz: 'Yashil bogʻ', ru: 'Зелёный сад', en: 'A green garden' }],
+    correctIndex: 0,
+    explanation: { uz: 'Большой = katta, дом = uy.', ru: 'Большой — большой по размеру.', en: 'Большой = big, дом = house.' },
+  },
+  {
+    id: 'rdq6',
+    prompt: { uz: 'Xushmuomalalik bilan yordam soʻraganda nima deyiladi?', ru: 'Какое вежливое слово добавляют к просьбе?', en: 'Which Russian word means "Please"?' },
+    options: [{ uz: 'Пожалуйста', ru: 'Пожалуйста', en: 'Пожалуйста' }, { uz: 'Пока', ru: 'Пока', en: 'Пока' }, { uz: 'Вчера', ru: 'Вчера', en: 'Вчера' }],
+    correctIndex: 0,
+    explanation: { uz: '«Пожалуйста» — «Iltimos» / «Arzimaydi».', ru: '«Пожалуйста» делает просьбу вежливой.', en: '«Пожалуйста» means Please.' },
+  },
+];
+
+export const russianDialogsTopic: TopicData = {
+  id: 'ru-greetings-family',
+  subjectId: 'russian',
+  grades: [3, 4, 5],
+  status: 'ready',
+  title: { uz: 'Salomlashish, oila va kundalik muloqot', ru: 'Приветствие, семья и диалоги (3–5 кл.)', en: 'Russian Greetings, Family & Dialogs (Grades 3–5)' },
+  subtitle: { uz: '3–5-sinflar uchun tanishuv, oila aʼzolari va oddiy suhbatlar', ru: 'Вежливые фразы, слова о семье и короткие диалоги для 3–5 классов', en: 'Polite phrases, family vocabulary, and everyday dialogs' },
+  keywords: { uz: ['rus tili', 'salomlashish', 'oila', 'dialog', 'muloqot'], ru: ['приветствие', 'семья', 'диалоги', 'знакомство'], en: ['russian', 'greetings', 'family', 'dialogs'] },
+  slides: [
+    {
+      id: 'rd-s1',
+      kind: 'title',
+      title: { uz: 'Rus tilida tanishuv va salomlashish', ru: 'Приветствия и знакомство', en: 'Meeting & Greeting in Russian' },
+      body: { uz: 'Здравствуйте! Доброе утро! Меня зовут... Как дела? Спасибо, отлично!', ru: 'Здравствуйте! Доброе утро! Меня зовут... Как дела? Спасибо, отлично!', en: 'Здравствуйте! Доброе утро! Меня зовут... Как дела?' },
+      visual: 'russian-letters',
+    },
+    {
+      id: 'rd-s2',
+      kind: 'explanation',
+      title: { uz: 'Oila aʼzolari (Моя семья)', ru: 'Слова о семье (Моя семья)', en: 'Family Words (Моя семья)' },
+      body: { uz: 'Мама (ona), папа (ota), брат (aka/uka), сестра (opa/singil), бабушка (buvi), дедушка (bobo).', ru: 'Мама, папа, старший и младший брат, сестра, бабушка и дедушка.', en: 'Мама (mom), папа (dad), брат (brother), сестра (sister), бабушка (grandma), дедушка (grandpa).' },
+      visual: 'russian-letters',
+    },
+    {
+      id: 'rd-s3',
+      kind: 'example',
+      title: { uz: 'Qisqa dialog namunasi', ru: 'Пример мини-диалога', en: 'Mini Dialog Example' },
+      body: { uz: '— Привет! Как тебя зовут? — Меня зовут Лола. А тебя? — Меня зовут Тимур!', ru: '— Привет! Как тебя зовут? — Меня зовут Лола. А тебя? — Меня зовут Тимур!', en: '— Привет! Как тебя зовут? — Меня зовут Лола!' },
+      visual: 'russian-letters',
+    },
+    {
+      id: 'rd-s4',
+      kind: 'summary',
+      title: { uz: 'Endi ruscha muloqot oʻyinlariga!', ru: 'К играм по диалогам!', en: 'Ready for Russian dialog games!' },
+      body: { uz: 'Juftlarni toping, soʻzlarni tuzing va jamoalar bilan poygalashing!', ru: 'Собирайте слова, находите пары и соревнуйтесь командами!', en: 'Match expressions, build words, and race!' },
+      visual: 'russian-letters',
+    },
+  ],
+  games: [
+    {
+      id: 'rd-pairs',
+      type: 'match-pairs',
+      title: { uz: 'Iboralarni juftla', ru: 'Подбери пару фраз', en: 'Match Russian phrases' },
+      instruction: { uz: 'Ruscha soʻzlarni maʼnosi bilan bogʻlang.', ru: 'Соедините русские слова с картинкой или смыслом.', en: 'Match each Russian word with its meaning.' },
+      pairs: [
+        { id: 'rdp1', left: { uz: 'Доброе утро!', ru: 'Доброе утро!', en: 'Доброе утро!' }, right: { uz: 'Xayrli tong! 🌅', ru: 'Утреннее приветствие 🌅', en: 'Good morning! 🌅' } },
+        { id: 'rdp2', left: { uz: 'Семья', ru: 'Семья', en: 'Семья' }, right: { uz: 'Oila 👨‍👩‍👧‍👦', ru: 'Мама, папа и дети 👨‍👩‍👧‍👦', en: 'Family 👨‍👩‍👧‍👦' } },
+        { id: 'rdp3', left: { uz: 'Школа', ru: 'Школа', en: 'Школа' }, right: { uz: 'Maktab 🏫', ru: 'Место учёбы 🏫', en: 'School 🏫' } },
+        { id: 'rdp4', left: { uz: 'Друг', ru: 'Друг', en: 'Друг' }, right: { uz: 'Doʻst 🤝', ru: 'Верный товарищ 🤝', en: 'Friend 🤝' } },
+        { id: 'rdp5', left: { uz: 'Спасибо!', ru: 'Спасибо!', en: 'Спасибо!' }, right: { uz: 'Rahmat! 🙏', ru: 'Благодарность 🙏', en: 'Thank you! 🙏' } },
+        { id: 'rdp6', left: { uz: 'До свидания!', ru: 'До свидания!', en: 'До свидания!' }, right: { uz: 'Xayr! 👋', ru: 'Вежливое прощание 👋', en: 'Goodbye! 👋' } },
+      ],
+    },
+    {
+      id: 'rd-car',
+      type: 'car-race',
+      title: { uz: 'Moshina poygasi: Rus tili', ru: 'Гонка: Диалоги', en: 'Car race: Russian dialogs' },
+      instruction: { uz: 'Birinchi toʻgʻri javob bergan jamoa oldinga chiqadi!', ru: 'Первая команда с верным ответом ускоряется!', en: 'First team color to answer moves ahead!' },
+      quizQuestions: russianDialogsQuiz,
+    },
+    {
+      id: 'rd-balloon',
+      type: 'balloon-pop',
+      title: { uz: 'Sharchani yor: Soʻzlar', ru: 'Лопни шарик: Слова', en: 'Balloon pop: Vocabulary' },
+      instruction: { uz: 'Toʻgʻri ibora yozilgan sharchani bosing!', ru: 'Нажмите на шарик с правильным выражением!', en: 'Pop the balloon with the right phrase!' },
+      quizQuestions: russianDialogsQuiz,
+    },
+    {
+      id: 'rd-word',
+      type: 'word-builder',
+      title: { uz: 'Ruscha soʻz tuzing', ru: 'Соберите русское слово', en: 'Build Russian words' },
+      instruction: { uz: 'Harflarni bosib ruscha soʻzni tuzing!', ru: 'Составьте слово из русских букв!', en: 'Tap Cyrillic letters to spell the word!' },
+      wordItems: [
+        { id: 'rdw1', word: 'СЕМЬЯ', visualEmoji: '👨‍👩‍👧‍👦', clue: { uz: 'Ota, ona va bolalar — ...', ru: 'Самые близкие люди вместе', en: 'Family in Russian' }, hint: { uz: 'С harfidan boshlanadi', ru: 'Начинается на С', en: 'Starts with С' }, explanation: { uz: 'СЕМЬЯ — oila.', ru: 'СЕМЬЯ — дружная семья!', en: 'СЕМЬЯ means family.' } },
+        { id: 'rdw2', word: 'ШКОЛА', visualEmoji: '🏫', clue: { uz: 'Bilim oladigan maskan', ru: 'Здание, где учатся дети', en: 'School in Russian' }, hint: { uz: 'Ш harfidan boshlanadi', ru: 'Начинается на Ш', en: 'Starts with Ш' }, explanation: { uz: 'ШКОЛА — maktab.', ru: 'ШКОЛА!', en: 'ШКОЛА means school.' } },
+        { id: 'rdw3', word: 'КНИГА', visualEmoji: '📖', clue: { uz: 'Oʻqish uchun sahifali manba', ru: 'Источник знаний с обложкой', en: 'Book in Russian' }, hint: { uz: 'К harfidan boshlanadi', ru: 'Начинается на К', en: 'Starts with К' }, explanation: { uz: 'КНИГА — kitob.', ru: 'КНИГА!', en: 'КНИГА means book.' } },
+        { id: 'rdw4', word: 'УТРО', visualEmoji: '🌅', clue: { uz: 'Kun boshlanadigan payt', ru: 'Начало дня после ночи', en: 'Morning in Russian' }, hint: { uz: '4 ta harf, У bilan boshlanadi', ru: '4 буквы, первая У', en: '4 letters starting with У' }, explanation: { uz: 'УТРО — tong.', ru: 'Доброе УТРО!', en: 'УТРО means morning.' } },
+        { id: 'rdw5', word: 'ДРУГ', visualEmoji: '🤝', clue: { uz: 'Ishonchli oʻrtoq', ru: 'Близкий товарищ', en: 'Friend in Russian' }, hint: { uz: 'Д harfidan boshlanadi', ru: 'Начинается на Д', en: 'Starts with Д' }, explanation: { uz: 'ДРУГ — doʻst.', ru: 'Верный ДРУГ!', en: 'ДРУГ means friend.' } },
+        { id: 'rdw6', word: 'ГОРОД', visualEmoji: '🏙️', clue: { uz: 'Katta aholi punkti (shahar)', ru: 'Крупный населённый пункт', en: 'City in Russian' }, hint: { uz: 'Г harfidan boshlanadi', ru: 'Начинается на Г', en: 'Starts with Г' }, explanation: { uz: 'ГОРОД — shahar.', ru: 'Красивый ГОРОД!', en: 'ГОРОД means city.' } },
+      ],
+    },
+  ],
+};
