@@ -7,14 +7,17 @@ import { gameMusic } from '../utils/music';
 import { BalloonPopGame } from './BalloonPopGame';
 import { BuildHouseGame } from './BuildHouseGame';
 import { CarRaceGame } from './CarRaceGame';
+import { CompareOpsGame } from './CompareOpsGame';
 import { DragSortGame } from './DragSortGame';
 import { FractionPizzaGame } from './FractionPizzaGame';
 import { MatchPairsGame } from './MatchPairsGame';
 import { MemoryCardsGame } from './MemoryCardsGame';
 import { MeteorBlastGame } from './MeteorBlastGame';
 import { NumberBingoGame } from './NumberBingoGame';
+import { PlanetOrderGame } from './PlanetOrderGame';
 import { PutInOrderGame } from './PutInOrderGame';
 import { QuizRaceGame } from './QuizRaceGame';
+import { ReactionBalanceGame } from './ReactionBalanceGame';
 import { RobotMazeGame } from './RobotMazeGame';
 import { ScaleBalanceGame } from './ScaleBalanceGame';
 import { SnakeQuizGame } from './SnakeQuizGame';
@@ -98,6 +101,12 @@ const ActiveGameSwitch: React.FC<GameRunnerProps> = (props) => {
       return <NumberBingoGame {...props} />;
     case 'scale-balance':
       return <ScaleBalanceGame {...props} />;
+    case 'reaction-balance':
+      return <ReactionBalanceGame {...props} />;
+    case 'compare-ops':
+      return <CompareOpsGame {...props} />;
+    case 'planet-order':
+      return <PlanetOrderGame {...props} />;
   }
 };
 

@@ -7,6 +7,7 @@ import {
   PlusCircle,
   Sparkles,
   Sun,
+  Users,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -25,6 +26,7 @@ export const Header: React.FC = () => {
     whiteboard,
     toggleWhiteboard,
     totalStars,
+    visitorCount,
     t,
   } = useApp();
   const location = useLocation();
@@ -114,6 +116,20 @@ export const Header: React.FC = () => {
             <span className="tabular-nums font-extrabold">{totalStars}</span>
             <span className="hidden lg:inline">{t.nav.achievements}</span>
           </Link>
+
+          <div
+            className="inline-flex items-center gap-1.5 rounded-xl border-2 px-3 py-2 text-sm font-bold whitespace-nowrap shrink-0"
+            style={{
+              backgroundColor: 'var(--surface-alt)',
+              borderColor: 'var(--border)',
+              color: 'var(--text)',
+            }}
+            aria-label={`${t.nav.visitorsAria}: ${visitorCount}`}
+            title={`${t.nav.visitorsAria}: ${visitorCount}`}
+          >
+            <Users className="w-4 h-4 shrink-0" style={{ color: 'var(--primary)' }} aria-hidden="true" />
+            <span className="tabular-nums font-extrabold">{visitorCount}</span>
+          </div>
 
           {/* Language Switcher */}
           <div

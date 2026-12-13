@@ -1,4 +1,11 @@
-import { BalancePuzzle, Difficulty, GradeLevel, LocalizedText, QuizQuestion } from '../types/curriculum';
+import {
+  BalancePuzzle,
+  CompareOpsItem,
+  Difficulty,
+  GradeLevel,
+  LocalizedText,
+  QuizQuestion,
+} from '../types/curriculum';
 import { shuffleArray } from './shuffle';
 
 type DynamicMode = 'add-sub' | 'mult-div' | 'fractions-pct' | 'algebra-upper' | 'grade-arcade';
@@ -511,3 +518,117 @@ export function generateBalancePuzzles(
 
   return puzzles;
 }
+
+/**
+ * Generates grade-scaled 4-operation expression comparisons (+, −, ×, ÷) with <, =, >.
+ */
+export function generateCompareOpsItems(
+  grade: GradeLevel,
+  difficulty: Difficulty,
+  count = 8
+): CompareOpsItem[] {
+  const items: CompareOpsItem[] = [];
+  const makeSide = (mode: 'add' | 'sub' | 'mul' | 'div' | 'mix'): { expr: string; val: number } => {
+    const scale = difficulty === 'easy' ? 1 : difficulty === 'hard' ? 2 : 1.4;
+    if (mode === 'add') {
+      const cap = grade <= 1 ? 15 : grade <= 3 ? Math.round(45 * scale) : Math.round(120 * scale);
+      const a = randInt(2, Math.max(5, cap));
+      const b = randInt(2, Math.max(4, Math.floor(cap * 0.7)));
+      return { expr: `${a} + ${b}`, val: a + b };
+    }
+    if (mode === 'sub') {
+      const cap = grade <= 1 ? 18 : grade <= 3 ? Math.round(60 * scale) : Math.round(160 * scale);
+      const b = randInt(2, Math.max(4, Math.floor(cap * 0.45)));
+      const a = b + randInt(2, Math.max(5, Math.floor(cap * 0.6)));
+      return { expr: `${a} − ${b}`, val: a - b };
+    }
+    if (mode === 'mul') {
+      const maxF = grade <= 2 ? 6 : grade <= 4 ? 11 : Math.min(20, Math.round(12 * scale));
+      const a = randInt(2, maxF);
+      const b = randInt(2, grade <= 3 ? 9 : 12);
+      return { expr: `${a} × ${b}`, val: a * b };
+    }
+    if (mode === 'div') {
+      const maxQ = grade <= 3 ? 9 : grade <= 5 ? 14 : Math.round(18 * scale);
+      const divisor = randInt(2, grade <= 3 ? 8 : 12);
+      const q = randInt(2, maxQ);
+      return { expr: `${divisor * q} ÷ ${divisor}`, val: q };
+    }
+    // 'mix' for Grade 4+ (two operations respecting precedence)
+    const a = randInt(2, 9);
+    const b = randInt(2, 9);
+    const c = randInt(3, 24);
+    const isPlus = Math.random() > 0.4;
+    if (isPlus) {
+      return { expr: `${a} × ${b} + ${c}`, val: a * b + c };
+    }
+    const base = a * b;
+    if (base > c) {
+      return { expr: `${a} × ${b} − ${c}`, val: base - c };
+    }
+    return { expr: `${a} × ${b} + ${c}`, val: base + c };
+  };
+
+  for (let i = 0; i < count; i++) {
+    const allowedModes: ('add' | 'sub' | 'mul' | 'div' | 'mix')[] =
+      grade <= 1
+        ? ['add', 'sub']
+        : grade === 2
+        ? ['add', 'sub', 'mul']
+        : grade === 3
+        ? ['add', 'sub', 'mul', 'div']
+        : ['add', 'sub', 'mul', 'div', 'mix'];
+
+    const leftMode = allowedModes[i % allowedModes.length];
+    const rightMode = allowedModes[(i + 1) % allowedModes.length];
+
+    const left = makeSide(leftMode);
+    let right = makeSide(rightMode);
+
+    // Ensure ~25-30% equal rounds across all 4 operations
+    const wantEqual = i % 4 === 2;
+    if (wantEqual) {
+      const target = left.val;
+      if (grade >= 2 && target % 2 === 0 && target >= 6 && target <= 144 && i % 2 === 0) {
+        const div = [2, 3, 4, 5, 6].find((d) => target % d === 0) ?? 2;
+        right = { expr: `${target / div} × ${div}`, val: target };
+      } else if (grade >= 2 && target >= 3 && target <= 24) {
+        const div = randInt(2, 6);
+        right = { expr: `${target * div} ÷ ${div}`, val: target };
+      } else {
+        const delta = randInt(2, Math.max(3, Math.floor(target * 0.45)));
+        right =
+          Math.random() > 0.5
+            ? { expr: `${target + delta} − ${delta}`, val: target }
+            : { expr: `${Math.max(0, target - delta)} + ${target - Math.max(0, target - delta)}`, val: target };
+      }
+    } else if (left.val === right.val) {
+      // Shift right slightly if unintended equality when not an equal round
+      right = makeSide(allowedModes[(i + 2) % allowedModes.length]);
+      if (left.val === right.val) {
+        right = { expr: `${left.val + 3} + 1`, val: left.val + 4 };
+      }
+    }
+
+    const correctSign: '<' | '=' | '>' =
+      left.val < right.val ? '<' : left.val > right.val ? '>' : '=';
+
+    items.push({
+      id: `cmp-${grade}-${i}-${Math.random().toString(36).slice(2, 5)}`,
+      leftExpr: left.expr,
+      leftValue: left.val,
+      rightExpr: right.expr,
+      rightValue: right.val,
+      correctSign,
+      explanation: textAll(`${left.expr} = ${left.val}  ${correctSign}  ${right.expr} = ${right.val}`),
+      hint: {
+        uz: `Avval chap tomon (${left.expr}), soʻng oʻng tomon (${right.expr}) qiymatini hisoblang.`,
+        ru: `Сначала вычислите левую часть (${left.expr}), затем правую (${right.expr}).`,
+        en: `Evaluate ${left.expr} on the left and ${right.expr} on the right first.`,
+      },
+    });
+  }
+
+  return items;
+}
+

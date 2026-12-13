@@ -4,11 +4,17 @@ import { numbersZeroTopic } from './math/numbers-0';
 import { digitWritingTopic } from './math/digit-writing';
 import { additionSubtractionTopic } from './math/addition-subtraction';
 import { multiplicationDivisionTopic } from './math/multiplication-division';
+import { compareOperationsTopic } from './math/compare-operations';
+import { shapesBasicTopic } from './math/shapes-basic';
+import { geometryPerimeterAreaTopic } from './math/geometry-perimeter-area';
 import { fractionsProTopic } from './math/fractions-pro';
 import { algebraGeometryTopic } from './math/algebra-geometry';
 import { mathArcadeTopic } from './math/math-arcade';
 import { uzbekLetterWritingTopic } from './ona-tili/letter-writing';
 import { vowelsConsonantsTopic } from './ona-tili/vowels-consonants';
+import { synonymsAntonymsHomonymsTopic } from './ona-tili/synonyms-antonyms-homonyms';
+import { partsOfSpeechTopic } from './ona-tili/parts-of-speech';
+import { subjectPredicateTopic } from './ona-tili/subject-predicate';
 import { syntaxStyleTopic } from './ona-tili/syntax-style';
 import { fairyTalesTopic } from './reading/fairy-tales';
 import { literatureAnalysisTopic } from './reading/literature-analysis';
@@ -30,8 +36,11 @@ import { livingNatureTopic } from './science/living-nature';
 import { earthSpaceTopic } from './science/earth-space';
 import { substancesTopic } from './chemistry/substances';
 import { atomsPeriodicTopic } from './chemistry/atoms-periodic';
+import { chemicalEquationsTopic } from './chemistry/chemical-equations';
 import { motionSpeedTopic } from './physics/motion-speed';
 import { energyCircuitsTopic } from './physics/energy-circuits';
+import { solarSystemPlanetsTopic } from './astronomy/solar-system-planets';
+import { galaxiesCometsTopic } from './astronomy/galaxies-comets';
 import { COMING_SOON_TOPICS } from './comingSoonTopics';
 
 export const READY_TOPICS: TopicData[] = [
@@ -39,11 +48,17 @@ export const READY_TOPICS: TopicData[] = [
   digitWritingTopic,
   additionSubtractionTopic,
   multiplicationDivisionTopic,
+  compareOperationsTopic,
+  shapesBasicTopic,
+  geometryPerimeterAreaTopic,
   fractionsProTopic,
   algebraGeometryTopic,
   mathArcadeTopic,
   uzbekLetterWritingTopic,
   vowelsConsonantsTopic,
+  synonymsAntonymsHomonymsTopic,
+  partsOfSpeechTopic,
+  subjectPredicateTopic,
   syntaxStyleTopic,
   fairyTalesTopic,
   literatureAnalysisTopic,
@@ -65,8 +80,11 @@ export const READY_TOPICS: TopicData[] = [
   earthSpaceTopic,
   substancesTopic,
   atomsPeriodicTopic,
+  chemicalEquationsTopic,
   motionSpeedTopic,
   energyCircuitsTopic,
+  solarSystemPlanetsTopic,
+  galaxiesCometsTopic,
 ];
 
 export const ALL_BUILT_IN_TOPICS: TopicData[] = [

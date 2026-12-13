@@ -26,38 +26,12 @@ function soon(
 export const COMING_SOON_TOPICS: TopicData[] = [
   // MATHEMATICS
   soon(
-    'math-shapes-0',
-    'math',
-    [0, 1, 2],
-    { uz: 'Geometrik shakllar (doira, kvadrat, uchburchak)', ru: 'Геометрические фигуры (круг, квадрат, треугольник)', en: 'Geometric shapes (circle, square, triangle)' },
-    { uz: 'Shakllarni rang va burchaklariga koʻra ajratish', ru: 'Учимся различать фигуры по форме', en: 'Recognize everyday shapes' },
-    { uz: ['shakllar', 'geometriya', 'doira', 'kvadrat', 'uchburchak'], ru: ['фигуры', 'геометрия', 'круг', 'квадрат'], en: ['shapes', 'geometry', 'circle', 'square'] }
-  ),
-  soon(
     'math-compare-0',
     'math',
     [0],
     { uz: 'Katta va kichik, koʻp va kam', ru: 'Больше, меньше, столько же', en: 'Big & small, more & fewer' },
     { uz: 'Predmetlarni oʻlchami va soni boʻyicha solishtirish', ru: 'Сравниваем предметы по размеру и количеству', en: 'Compare sizes and quantities' },
     { uz: ['katta', 'kichik', 'taqqoslash', 'tayyorlov'], ru: ['больше', 'меньше', 'сравнение'], en: ['compare', 'bigger', 'smaller'] }
-  ),
-  soon(
-    'math-geometry-upper',
-    'math',
-    [5, 6, 7, 8, 9],
-    { uz: 'Perimetr, yuza va burchaklar', ru: 'Периметр, площадь и углы', en: 'Perimeter, area, and angles' },
-    { uz: 'Uchburchak, toʻrtburchak va doira yuzasi', ru: 'Формулы периметра и площади фигур', en: 'Calculating perimeter and area' },
-    { uz: ['perimetr', 'yuza', 'burchak', 'geometriya'], ru: ['периметр', 'площадь', 'углы'], en: ['perimeter', 'area', 'angles'] }
-  ),
-
-  // ONA TILI
-  soon(
-    'ot-parts-of-speech',
-    'ona-tili',
-    [2, 3, 4, 5],
-    { uz: 'Soʻz turkumlari (Ot, Sifat, Feʼl)', ru: 'Части речи (Имя, Прилагательное, Глагол)', en: 'Parts of speech (Noun, Adjective, Verb)' },
-    { uz: 'Kim? Nima? Qanday? Nima qildi? savollari', ru: 'Вопросы к частям речи в узбекском языке', en: 'Questions for nouns, adjectives, and verbs' },
-    { uz: ['soʻz turkumlari', 'ot', 'sifat', 'fel'], ru: ['части речи', 'существительное', 'глагол'], en: ['parts of speech', 'noun', 'verb'] }
   ),
 
   // READING

@@ -109,5 +109,29 @@ export const SubjectStickerSvg: React.FC<{ subjectId: SubjectId; size?: number }
           <circle cx="40" cy="40" r="6" fill="#EF4444" stroke="#1C2350" strokeWidth="2.5" />
         </svg>
       );
+    case 'astronomy':
+      return (
+        <svg width={size} height={size} viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="astroBg" cx="35%" cy="30%" r="75%">
+              <stop offset="0%" stopColor="#1E293B" />
+              <stop offset="100%" stopColor="#090D1F" />
+            </radialGradient>
+            <radialGradient id="saturnBody" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#FDE68A" />
+              <stop offset="65%" stopColor="#D97706" />
+              <stop offset="100%" stopColor="#78350F" />
+            </radialGradient>
+          </defs>
+          <rect x="8" y="8" width="64" height="64" rx="16" fill="url(#astroBg)" stroke="#1C2350" strokeWidth="3" />
+          <circle cx="20" cy="22" r="1.4" fill="#FFFFFF" />
+          <circle cx="60" cy="20" r="1.8" fill="#FDE047" />
+          <circle cx="56" cy="58" r="1.4" fill="#93C5FD" />
+          <circle cx="22" cy="58" r="1.2" fill="#FFFFFF" />
+          <ellipse cx="40" cy="40" rx="26" ry="7.5" transform="rotate(-22 40 40)" stroke="#E2E8F0" strokeWidth="2.8" fill="none" opacity="0.85" />
+          <circle cx="40" cy="40" r="12.5" fill="url(#saturnBody)" />
+          <path d="M 16 49 Q 42 40 64 31" stroke="#F8FAFC" strokeWidth="2.5" strokeLinecap="round" opacity="0.9" />
+        </svg>
+      );
   }
 };

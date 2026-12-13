@@ -1,4 +1,5 @@
 import React from 'react';
+import { MEDIA_ASSETS } from '../assets/media';
 import { SlideVisualId } from '../types/curriculum';
 
 export const SlideVisual: React.FC<{ visual?: SlideVisualId }> = ({ visual }) => {
@@ -497,6 +498,151 @@ export const SlideVisual: React.FC<{ visual?: SlideVisualId }> = ({ visual }) =>
         <div className="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-extrabold">
           <span className="rounded-xl border-2 border-cyan-400 bg-cyan-50 text-cyan-900 px-3 py-2">🇺🇿 Ташкент · Самарканд</span>
           <span className="rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-900 px-3 py-2">📖 Сказка о дружбе</span>
+        </div>
+      );
+
+    case 'chem-reactions':
+      return (
+        <div className="w-full max-w-lg rounded-2xl border-2 border-[var(--border)] overflow-hidden bg-[var(--surface-alt)]">
+          <div className="h-36 sm:h-40 w-full overflow-hidden bg-slate-900">
+            <img
+              src={MEDIA_ASSETS.chemLab}
+              alt="Chemical reaction laboratory glassware"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="px-4 py-2.5 flex flex-wrap items-center justify-center gap-2 font-heading text-sm sm:text-base font-extrabold">
+            <span className="rounded-xl bg-blue-600 text-white px-2.5 py-1">2H₂ + O₂</span>
+            <span>→</span>
+            <span className="rounded-xl bg-emerald-600 text-white px-2.5 py-1">2H₂O</span>
+            <span className="text-xs font-bold opacity-80">(H: 4 = 4, O: 2 = 2)</span>
+          </div>
+        </div>
+      );
+
+    case 'geometry-shapes-2d-3d':
+      return (
+        <div className="w-full max-w-lg rounded-2xl border-2 border-[var(--border)] overflow-hidden bg-[var(--surface-alt)]">
+          <div className="h-36 sm:h-40 w-full overflow-hidden bg-slate-200">
+            <img
+              src={MEDIA_ASSETS.geoSolids}
+              alt="3D wooden geometric solids"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="px-3 py-2.5 grid grid-cols-4 gap-2 text-center text-xs font-extrabold">
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] py-1.5">△ 2D</div>
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] py-1.5">□ 2D</div>
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] py-1.5">Kub · Shar</div>
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] py-1.5">Silindr · Konus</div>
+          </div>
+        </div>
+      );
+
+    case 'geometry-perimeter-area':
+      return (
+        <div className="w-full max-w-lg rounded-2xl border-2 border-[var(--border)] bg-[var(--surface-alt)] p-3 flex flex-col gap-2">
+          <svg viewBox="0 0 380 124" className="w-full h-auto" aria-hidden="true">
+            <rect x="10" y="10" width="166" height="104" rx="12" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="2" />
+            <rect x="34" y="28" width="84" height="54" fill="#DBEAFE" stroke="#2563EB" strokeWidth="3" />
+            <text x="76" y="60" textAnchor="middle" fill="#1E3A8A" fontSize="13" fontWeight="800">S = a · b</text>
+            <text x="76" y="98" textAnchor="middle" fill="#2563EB" fontSize="11" fontWeight="800">P = 2(a + b)</text>
+            <text x="130" y="59" fill="#475569" fontSize="12" fontWeight="800">b</text>
+            <text x="76" y="23" textAnchor="middle" fill="#475569" fontSize="12" fontWeight="800">a</text>
+
+            <rect x="194" y="10" width="176" height="104" rx="12" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="2" />
+            <polygon points="220,86 300,86 270,30" fill="#FEF3C7" stroke="#D97706" strokeWidth="3" />
+            <line x1="270" y1="30" x2="270" y2="86" stroke="#B45309" strokeWidth="2" strokeDasharray="4 3" />
+            <text x="278" y="62" fill="#92400E" fontSize="11" fontWeight="800">h</text>
+            <text x="330" y="54" textAnchor="middle" fill="#92400E" fontSize="12" fontWeight="800">S = ½ah</text>
+            <text x="330" y="74" textAnchor="middle" fill="#475569" fontSize="11" fontWeight="700">180°</text>
+          </svg>
+        </div>
+      );
+
+    case 'astro-solar-system':
+      return (
+        <div className="w-full max-w-lg rounded-2xl border-2 border-slate-700 overflow-hidden bg-slate-950 text-white">
+          <div className="h-40 sm:h-44 w-full overflow-hidden">
+            <img
+              src={MEDIA_ASSETS.astroSolar}
+              alt="Solar system planets in orbit"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="px-3 py-2 text-center text-xs font-extrabold text-amber-200 tracking-wide">
+            ☀ Merkuriy · Venera · Yer · Mars · Yupiter · Saturn · Uran · Neptun
+          </div>
+        </div>
+      );
+
+    case 'astro-galaxy':
+      return (
+        <div className="w-full max-w-lg rounded-2xl border-2 border-slate-700 overflow-hidden bg-slate-950 text-white">
+          <div className="h-40 sm:h-44 w-full overflow-hidden">
+            <img
+              src={MEDIA_ASSETS.astroGalaxy}
+              alt="Spiral galaxy deep space astrophotography"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="px-3 py-2 text-center text-xs font-extrabold text-indigo-200 tracking-wide">
+            Somon Yoʻli · Andromeda · Spiral &amp; Elliptik galaktikalar
+          </div>
+        </div>
+      );
+
+    case 'astro-comet':
+      return (
+        <div className="w-full max-w-lg rounded-2xl border-2 border-slate-700 overflow-hidden bg-slate-950 text-white">
+          <div className="h-40 sm:h-44 w-full overflow-hidden">
+            <img
+              src={MEDIA_ASSETS.astroComet}
+              alt="Comet with glowing coma and twin tails"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="px-3 py-2 text-center text-xs font-extrabold text-cyan-200 tracking-wide">
+            Yadro (muz + chang) · Koma · Quyoshdan qarama-qarshi ion &amp; chang dumi
+          </div>
+        </div>
+      );
+
+    case 'ona-tili-lexics':
+      return (
+        <div className="w-full max-w-lg rounded-2xl border-2 border-[var(--border)] bg-[var(--surface-alt)] p-3 grid grid-cols-3 gap-2 text-center">
+          <div className="rounded-xl border border-indigo-300 bg-indigo-50 text-indigo-950 p-2.5">
+            <div className="text-xs font-black uppercase text-indigo-700">Sinonim</div>
+            <div className="mt-1 font-heading text-sm font-extrabold">Vatan — Yurt</div>
+          </div>
+          <div className="rounded-xl border border-rose-300 bg-rose-50 text-rose-950 p-2.5">
+            <div className="text-xs font-black uppercase text-rose-700">Antonim</div>
+            <div className="mt-1 font-heading text-sm font-extrabold">Issiq — Sovuq</div>
+          </div>
+          <div className="rounded-xl border border-amber-300 bg-amber-50 text-amber-950 p-2.5">
+            <div className="text-xs font-black uppercase text-amber-700">Omonim</div>
+            <div className="mt-1 font-heading text-sm font-extrabold">Ot / Yoz</div>
+          </div>
+        </div>
+      );
+
+    case 'ona-tili-syntax':
+      return (
+        <div className="w-full max-w-lg rounded-2xl border-2 border-[var(--border)] bg-[var(--surface-alt)] p-3.5 flex flex-wrap items-center justify-center gap-3">
+          <div className="rounded-xl border-2 border-blue-500 bg-blue-50 text-blue-950 px-3 py-2 text-center">
+            <div className="text-[11px] font-black uppercase text-blue-700">Ega (Kim? Nima?)</div>
+            <div className="font-heading text-base font-extrabold underline decoration-blue-600">Oʻquvchilar</div>
+          </div>
+          <span className="text-sm font-extrabold opacity-75">kutubxonada</span>
+          <div className="rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-950 px-3 py-2 text-center">
+            <div className="text-[11px] font-black uppercase text-amber-700">Kesim (Nima qildi?)</div>
+            <div className="font-heading text-base font-extrabold underline decoration-double decoration-amber-600">oʻqishdi</div>
+          </div>
         </div>
       );
 

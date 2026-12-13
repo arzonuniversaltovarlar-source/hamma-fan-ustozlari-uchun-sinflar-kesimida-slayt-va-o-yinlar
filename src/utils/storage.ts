@@ -6,6 +6,8 @@ const KEYS = {
   sound: 'darsplay_sound_v1',
   progress: 'darsplay_progress_v1',
   customTopics: 'darsplay_custom_topics_v1',
+  visitors: 'darsplay_site_visitors_v1',
+  sessionVisit: 'darsplay_session_counted_v1',
 };
 
 export const DEFAULT_PROGRESS: ProgressState = {
@@ -108,3 +110,30 @@ export function loadCustomTopics(): CustomTopicData[] {
 export function saveCustomTopics(topics: CustomTopicData[]): void {
   safeSetItem(KEYS.customTopics, JSON.stringify(topics));
 }
+
+export function getSiteVisits(): number {
+  const raw = safeGetItem(KEYS.visitors);
+  const parsed = raw ? Number.parseInt(raw, 10) : 0;
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+}
+
+export function recordSiteVisit(): number {
+  const current = getSiteVisits();
+  try {
+    const alreadyCounted = window.sessionStorage.getItem(KEYS.sessionVisit) === '1';
+    if (alreadyCounted && current > 0) {
+      return current;
+    }
+    const next = current + 1;
+    safeSetItem(KEYS.visitors, String(next));
+    window.sessionStorage.setItem(KEYS.sessionVisit, '1');
+    return next;
+  } catch {
+    if (current > 0) return current;
+    safeSetItem(KEYS.visitors, '1');
+    return 1;
+  }
+}
+
+export const VISITORS_STORAGE_KEY = KEYS.visitors;
+

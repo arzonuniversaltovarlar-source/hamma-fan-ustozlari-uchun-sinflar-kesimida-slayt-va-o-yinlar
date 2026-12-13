@@ -124,6 +124,17 @@ export const mathArcadeTopic: TopicData = {
       dynamicMathMode: 'grade-arcade',
     },
     {
+      id: 'arc-compare',
+      type: 'compare-ops',
+      title: { uz: '4 amalli taqqoslash', ru: 'Сравнение (<, =, >)', en: 'Compare Expressions' },
+      instruction: {
+        uz: 'Qoʻshish, ayirish, koʻpaytirish va boʻlish ifodalarini taqqoslang!',
+        ru: 'Сравнивайте выражения со сложением, вычитанием, умножением и делением!',
+        en: 'Compare +, −, ×, and ÷ expressions using <, =, >!',
+      },
+      dynamicCompareOps: true,
+    },
+    {
       id: 'arc-snake',
       type: 'snake-quiz',
       title: { uz: 'Matematik Iloncha', ru: 'Математическая змейка', en: 'Math Snake' },

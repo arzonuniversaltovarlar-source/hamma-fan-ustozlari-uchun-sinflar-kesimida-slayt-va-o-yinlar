@@ -17,7 +17,8 @@ export type SubjectId =
   | 'english'
   | 'science'
   | 'chemistry'
-  | 'physics';
+  | 'physics'
+  | 'astronomy';
 
 export type GameType =
   | 'quiz-race'
@@ -39,7 +40,10 @@ export type GameType =
   | 'stroke-writing'
   | 'meteor-blast'
   | 'number-bingo'
-  | 'scale-balance';
+  | 'scale-balance'
+  | 'reaction-balance'
+  | 'compare-ops'
+  | 'planet-order';
 
 export interface LocalizedText {
   uz: string;
@@ -83,6 +87,14 @@ export type SlideVisualId =
   | 'ru-health-routine'
   | 'ru-animals-holidays'
   | 'ru-uzbekistan-tales'
+  | 'chem-reactions'
+  | 'geometry-shapes-2d-3d'
+  | 'geometry-perimeter-area'
+  | 'astro-solar-system'
+  | 'astro-galaxy'
+  | 'astro-comet'
+  | 'ona-tili-lexics'
+  | 'ona-tili-syntax'
   | 'custom-sparkles';
 
 export interface SlideItem {
@@ -218,6 +230,61 @@ export interface BalancePuzzle {
   hint: LocalizedText;
 }
 
+export interface ReactionTerm {
+  formula: string;
+  atoms: Record<string, number>;
+  coeff: number; // Correct balancing coefficient
+}
+
+export interface ReactionPuzzle {
+  id: string;
+  reactants: ReactionTerm[];
+  products: ReactionTerm[];
+  reactionType: LocalizedText;
+  explanation: LocalizedText;
+  hint: LocalizedText;
+}
+
+export interface CompareOpsItem {
+  id: string;
+  leftExpr: string;
+  leftValue: number;
+  rightExpr: string;
+  rightValue: number;
+  correctSign: '<' | '=' | '>';
+  explanation: LocalizedText;
+  hint: LocalizedText;
+}
+
+export interface PlanetOrderSlot {
+  id: string;
+  name: LocalizedText;
+  subtitle: LocalizedText;
+  diameterKm: string;
+  distanceLabel: string;
+  kind: 'rocky' | 'gas' | 'ice' | 'comet' | 'galaxy';
+  visualId:
+    | 'mercury'
+    | 'venus'
+    | 'earth'
+    | 'mars'
+    | 'jupiter'
+    | 'saturn'
+    | 'uranus'
+    | 'neptune'
+    | 'comet'
+    | 'moon'
+    | 'sun';
+}
+
+export interface PlanetOrderPuzzle {
+  id: string;
+  prompt: LocalizedText;
+  items: PlanetOrderSlot[]; // Correct order index 0..n-1
+  explanation: LocalizedText;
+  hint: LocalizedText;
+}
+
 export interface GameConfig {
   id: string;
   type: GameType;
@@ -234,8 +301,13 @@ export interface GameConfig {
   fractionPuzzles?: FractionPuzzle[];
   writingItems?: WritingStrokeItem[];
   balancePuzzles?: BalancePuzzle[];
+  reactionPuzzles?: ReactionPuzzle[];
+  compareOpsItems?: CompareOpsItem[];
+  planetOrderPuzzles?: PlanetOrderPuzzle[];
   /** When set, math problems are dynamically generated scaled to the exact selected grade (0-9) */
   dynamicMathMode?: 'add-sub' | 'mult-div' | 'fractions-pct' | 'algebra-upper' | 'grade-arcade';
+  /** Enables dynamic 4-operation expression comparison scaled by grade */
+  dynamicCompareOps?: boolean;
 }
 
 export interface TopicData {

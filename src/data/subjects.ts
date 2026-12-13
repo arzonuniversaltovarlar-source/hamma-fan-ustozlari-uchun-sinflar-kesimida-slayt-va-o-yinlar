@@ -127,6 +127,20 @@ export const SUBJECTS: SubjectMeta[] = [
     accentColor: '#4F5DFF',
     textOnCover: '#3F1D0A',
   },
+  {
+    id: 'astronomy',
+    availableGrades: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    title: { uz: 'Astronomiya', ru: 'Астрономия', en: 'Astronomy' },
+    tagline: {
+      uz: 'Sayyoralar, galaktikalar va kometalar olami',
+      ru: 'Планеты, галактики, кометы и космос',
+      en: 'Planets, galaxies, comets, and deep space',
+    },
+    coverColor: '#E0E7FF',
+    spineColor: '#1E293B',
+    accentColor: '#F59E0B',
+    textOnCover: '#0F172A',
+  },
 ];
 
 export function getSubjectMeta(id: string): SubjectMeta | undefined {

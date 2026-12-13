@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, PlusCircle, Search, X } from 'lucide-react';
+import { ArrowRight, Award, PlusCircle, Search, Users, X } from 'lucide-react';
 import { NotebookCard } from '../components/NotebookCard';
 import { QalamchaMascot } from '../components/QalamchaMascot';
 import { useApp } from '../context/AppContext';
@@ -12,7 +12,7 @@ import { searchTopics } from '../utils/search';
 import { playClick } from '../utils/sound';
 
 export const HomePage: React.FC = () => {
-  const { lang, soundEnabled, progress, customTopics, t } = useApp();
+  const { lang, soundEnabled, progress, customTopics, visitorCount, t } = useApp();
   const [query, setQuery] = useState('');
 
   const customAsTopics = useMemo(
@@ -195,7 +195,7 @@ export const HomePage: React.FC = () => {
         )}
       </section>
 
-      {/* Step 1: Grid of 9 Subjects */}
+      {/* Step 1: Grid of 10 Subjects */}
       <section>
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-heading text-xl sm:text-2xl font-extrabold">
@@ -278,6 +278,12 @@ export const HomePage: React.FC = () => {
             </h2>
             <p className="mt-1 text-sm font-semibold" style={{ color: 'var(--text-muted)' }}>
               {t.home.achievementsBtn}
+            </p>
+            <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-extrabold tabular-nums" style={{ color: 'var(--primary)' }}>
+              <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>
+                {t.home.visitorsLabel}: {visitorCount}
+              </span>
             </p>
           </div>
           <Award className="w-10 h-10 shrink-0" style={{ color: 'var(--accent)' }} />

@@ -9,6 +9,7 @@ export interface TranslationDict {
     createTopic: string;
     back: string;
     allSubjects: string;
+    visitorsAria: string;
   };
   controls: {
     language: string;
@@ -39,6 +40,7 @@ export interface TranslationDict {
     teacherShortcutBtn: string;
     achievementsBtn: string;
     customTopicsHeading: string;
+    visitorsLabel: string;
   };
   gradeStep: {
     chooseGrade: string;
@@ -226,6 +228,30 @@ export interface TranslationDict {
       tipLeft: string;
       tipRight: string;
       pickWeight: string;
+    };
+    reactionBalance: {
+      reactantsLabel: string;
+      productsLabel: string;
+      atomBalanceLabel: string;
+      balancedStatus: string;
+      unbalancedStatus: string;
+      checkBtn: string;
+      pickCoeff: string;
+    };
+    compareOps: {
+      pickSign: string;
+      leftSide: string;
+      rightSide: string;
+      equalHint: string;
+    };
+    planetOrder: {
+      sunTitle: string;
+      orbitHint: string;
+      checkOrder: string;
+      clearOrder: string;
+      availableBodies: string;
+      slotLabel: string;
+      wrongSlotHint: string;
     };
     teamSetup: {
       title: string;

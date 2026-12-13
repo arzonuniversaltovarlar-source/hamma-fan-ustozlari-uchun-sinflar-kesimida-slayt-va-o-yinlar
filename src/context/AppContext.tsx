@@ -3,16 +3,19 @@ import { dictionaries, TranslationDict } from '../i18n';
 import { CustomTopicData, Language, ProgressState, ThemeMode } from '../types/curriculum';
 import {
   DEFAULT_PROGRESS,
+  getSiteVisits,
   loadCustomTopics,
   loadLanguage,
   loadProgress,
   loadSoundEnabled,
   loadTheme,
+  recordSiteVisit,
   saveCustomTopics,
   saveLanguage,
   saveProgress,
   saveSoundEnabled,
   saveTheme,
+  VISITORS_STORAGE_KEY,
 } from '../utils/storage';
 
 interface AppContextValue {
@@ -27,6 +30,7 @@ interface AppContextValue {
   t: TranslationDict;
   progress: ProgressState;
   totalStars: number;
+  visitorCount: number;
   recordGameResult: (topicId: string, gameId: string, stars: number, totalGamesInTopic: number) => void;
   recordSlideCompleted: (topicId: string) => void;
   resetProgress: () => void;
@@ -59,6 +63,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [whiteboard, setWhiteboard] = useState<boolean>(false);
   const [progress, setProgress] = useState<ProgressState>(() => loadProgress());
   const [customTopics, setCustomTopics] = useState<CustomTopicData[]>(() => loadCustomTopics());
+  const [visitorCount, setVisitorCount] = useState<number>(() => recordSiteVisit());
+
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === VISITORS_STORAGE_KEY) {
+        setVisitorCount(getSiteVisits());
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -215,6 +230,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       t,
       progress,
       totalStars,
+      visitorCount,
       recordGameResult,
       recordSlideCompleted,
       resetProgress,
@@ -235,6 +251,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       t,
       progress,
       totalStars,
+      visitorCount,
       recordGameResult,
       recordSlideCompleted,
       resetProgress,
