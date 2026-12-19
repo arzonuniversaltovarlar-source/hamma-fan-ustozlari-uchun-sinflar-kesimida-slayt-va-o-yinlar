@@ -3,8 +3,6 @@ import geoSolidsImg from './images/geo_3d_solids_studio_1797159716966.jpg';
 import mmAppleImg from './images/mm_apple_single_1797695390120.jpg';
 import mmBananaImg from './images/mm_banana_single_1797695388704.jpg';
 import mmBicycleImg from './images/mm_bicycle_real_1797695389540.jpg';
-import mmOrangeImg from './images/mm_orange_single_1797695390736.jpg';
-import mmSoccerBallImg from './images/mm_soccer_ball_1797695390227.jpg';
 import mmStrawberryImg from './images/mm_strawberry_single_1797695389901.jpg';
 import photoAnimalsGridImg from './images/photo_animals_grid_1797694360710.jpg';
 import photoButterflyImg from './images/photo_butterfly_real_1797694360360.jpg';
@@ -19,6 +17,16 @@ import realHouseImg from './images/real_modern_house_1797692413779.jpg';
 import realPizzaImg from './images/real_pizza_overhead_1797692410638.jpg';
 import realSchoolSuppliesImg from './images/real_school_supplies_1797692414747.jpg';
 import realTugOfWarImg from './images/real_tug_of_war_1797692413176.jpg';
+
+const optionalImageModules = import.meta.glob('./images/*.jpg', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>;
+
+const mmOrangeImg =
+  optionalImageModules['./images/mm_orange_single_1797695390736.jpg'] ?? realFruitsImg;
+const mmSoccerBallImg =
+  optionalImageModules['./images/mm_soccer_ball_1797695390227.jpg'] ?? realBalloonsImg;
 
 export const MEDIA_ASSETS = {
   chemLab: chemLabImg,
