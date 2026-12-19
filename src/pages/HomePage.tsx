@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, PlusCircle, Search, Users, X } from 'lucide-react';
+import { ArrowRight, Award, PlusCircle, Search, Sparkles, Users, X } from 'lucide-react';
+import { AiBuddyMascot } from '../components/AiBuddyMascot';
+import { RealPhotoCrop } from '../components/NaturalVisual';
 import { NotebookCard } from '../components/NotebookCard';
 import { QalamchaMascot } from '../components/QalamchaMascot';
 import { useApp } from '../context/AppContext';
@@ -195,7 +197,134 @@ export const HomePage: React.FC = () => {
         )}
       </section>
 
-      {/* Step 1: Grid of 10 Subjects */}
+      {/* Featured AI Assistant for Teachers */}
+      <section>
+        <Link
+          to="/ai-assistant"
+          onClick={() => playClick(soundEnabled)}
+          className="btn-tactile group rounded-3xl border-2 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 transition-transform"
+          style={{
+            background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 10%, var(--surface)) 0%, var(--surface) 60%, color-mix(in srgb, var(--accent) 12%, var(--surface)) 100%)',
+            borderColor: 'var(--accent)',
+            boxShadow: 'var(--notebook-shadow)',
+          }}
+        >
+          <div className="flex flex-col gap-2 max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide" style={{ color: 'var(--primary)' }}>
+              <Sparkles className="w-4 h-4 shrink-0" />
+              <span>
+                {lang === 'uz'
+                  ? 'YANGI · PDF → Slaytlar + 4 ta oʻyin + Tarqatma'
+                  : lang === 'ru'
+                  ? 'НОВОЕ · PDF → Слайды + 4 игры + Раздатка'
+                  : 'NEW · PDF → Slides + 4 Games + Handout'}
+              </span>
+            </div>
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold">
+              {lang === 'uz'
+                ? 'DarsAI — Ustozlar uchun AI Yordamchi'
+                : lang === 'ru'
+                ? 'DarsAI — AI Помощник для учителей'
+                : 'DarsAI — Teacher AI Assistant'}
+            </h2>
+            <p className="text-sm sm:text-base font-semibold" style={{ color: 'var(--text-muted)' }}>
+              {lang === 'uz'
+                ? 'Mavzungizni PDF formatda yuklang va tarif yozing. AI yordamchi sizga chiroyli slaytlar, qiziqarli oʻyinlar va chop etishga tayyor tarqatmalar yaratib, sinf va fan nomi bilan doimiy saqlab qoʻyadi.'
+                : lang === 'ru'
+                ? 'Загрузите тему в PDF и напишите описание. AI создаст слайды, увлекательные игры и раздаточный материал, сохранив проект навсегда для всех учителей.'
+                : 'Upload your topic PDF with a short description. Our AI buddy creates slides, 4 interactive games, and a printable worksheet saved permanently for all teachers.'}
+            </p>
+            <div className="mt-1">
+              <span
+                className="inline-flex items-center gap-2 rounded-2xl border-b-4 px-5 py-2.5 font-heading text-base font-extrabold"
+                style={{
+                  backgroundColor: 'var(--accent)',
+                  borderColor: 'var(--accent-shadow)',
+                  color: 'var(--accent-fg)',
+                }}
+              >
+                <Sparkles className="w-5 h-5" />
+                <span>
+                  {lang === 'uz'
+                    ? 'AI yordamchini ochish'
+                    : lang === 'ru'
+                    ? 'Открыть AI помощник'
+                    : 'Open AI Assistant'}
+                </span>
+                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center shrink-0">
+            <AiBuddyMascot mood="celebrating" size="lg" />
+          </div>
+        </Link>
+      </section>
+
+      {/* Featured Standalone Game: Memory Match */}
+      <section>
+        <Link
+          to="/memory-match"
+          onClick={() => playClick(soundEnabled)}
+          className="btn-tactile group rounded-3xl border-2 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 transition-transform"
+          style={{
+            backgroundColor: 'var(--surface)',
+            borderColor: 'var(--primary)',
+            boxShadow: 'var(--notebook-shadow)',
+          }}
+        >
+          <div className="flex flex-col gap-2 max-w-2xl">
+            <div className="text-xs font-extrabold tracking-wide" style={{ color: 'var(--primary)' }}>
+              {lang === 'uz'
+                ? 'Xotirani sinash oʻyini · 10 / 15 / 20 juftlik'
+                : lang === 'ru'
+                ? 'Игра на память · 10 / 15 / 20 пар'
+                : 'Memory card game · 10 / 15 / 20 pairs'}
+            </div>
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold">
+              {lang === 'uz'
+                ? 'MEMORY MATCH — Xotirani sinash'
+                : lang === 'ru'
+                ? 'MEMORY MATCH — Тренировка памяти'
+                : 'MEMORY MATCH'}
+            </h2>
+            <p className="text-sm sm:text-base font-semibold" style={{ color: 'var(--text-muted)' }}>
+              {lang === 'uz'
+                ? 'Yopiq kartochkalardan ikkitasini oching va bir xil rasmlar, soʻz tarjimalari, raqamlar hamda xona qoʻshiluvchilarini toping. Yakka yoki ikki jamoa boʻlib oʻynang.'
+                : lang === 'ru'
+                ? 'Открывайте по две закрытые карточки и находите пары: одинаковые фото, переводы слов, числа и разрядные слагаемые. Для одного игрока или двух команд.'
+                : 'Flip two face-down cards to match identical photos, word translations, numbers, and expanded forms. Play solo or in two teams.'}
+            </p>
+            <div className="mt-1">
+              <span
+                className="inline-flex items-center gap-2 rounded-2xl border-b-4 px-5 py-2.5 font-heading text-base font-extrabold"
+                style={{
+                  backgroundColor: 'var(--primary)',
+                  borderColor: 'var(--primary-shadow)',
+                  color: 'var(--primary-fg)',
+                }}
+              >
+                <span>{t.topicPage.playGame}</span>
+                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-4 gap-2.5 sm:gap-3 shrink-0">
+            {(['apple', 'butterfly', 'bicycle', 'soccer-ball'] as const).map((key) => (
+              <div
+                key={key}
+                className="h-16 w-16 sm:h-24 sm:w-24 overflow-hidden rounded-2xl border-2 border-[var(--border)] bg-white shadow-sm"
+              >
+                <RealPhotoCrop photoKey={key} className="h-full w-full" />
+              </div>
+            ))}
+          </div>
+        </Link>
+      </section>
+
+      {/* Step 1: Grid of 9 Subjects */}
       <section>
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-heading text-xl sm:text-2xl font-extrabold">

@@ -39,8 +39,6 @@ import { atomsPeriodicTopic } from './chemistry/atoms-periodic';
 import { chemicalEquationsTopic } from './chemistry/chemical-equations';
 import { motionSpeedTopic } from './physics/motion-speed';
 import { energyCircuitsTopic } from './physics/energy-circuits';
-import { solarSystemPlanetsTopic } from './astronomy/solar-system-planets';
-import { galaxiesCometsTopic } from './astronomy/galaxies-comets';
 import { COMING_SOON_TOPICS } from './comingSoonTopics';
 
 export const READY_TOPICS: TopicData[] = [
@@ -83,8 +81,6 @@ export const READY_TOPICS: TopicData[] = [
   chemicalEquationsTopic,
   motionSpeedTopic,
   energyCircuitsTopic,
-  solarSystemPlanetsTopic,
-  galaxiesCometsTopic,
 ];
 
 export const ALL_BUILT_IN_TOPICS: TopicData[] = [

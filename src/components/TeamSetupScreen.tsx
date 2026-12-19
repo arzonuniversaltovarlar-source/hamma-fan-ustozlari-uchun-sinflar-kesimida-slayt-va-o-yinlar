@@ -141,10 +141,10 @@ export const TeamSetupScreen: React.FC<TeamSetupScreenProps> = ({
                 }}
               >
                 <span
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-base text-white font-bold"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm text-white font-black shadow-sm"
                   style={{ backgroundColor: palette.color }}
                 >
-                  {palette.emoji}
+                  {idx + 1}
                 </span>
                 <input
                   type="text"

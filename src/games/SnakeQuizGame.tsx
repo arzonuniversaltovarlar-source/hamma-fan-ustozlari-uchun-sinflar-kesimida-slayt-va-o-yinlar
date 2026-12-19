@@ -375,22 +375,23 @@ export const SnakeQuizGame: React.FC<Props> = ({
                   return (
                     <div
                       key={`${x}-${y}`}
-                      className="aspect-square rounded-lg flex items-center justify-center text-xs sm:text-sm font-extrabold"
+                      className="aspect-square rounded-lg flex items-center justify-center text-xs sm:text-sm font-extrabold relative overflow-hidden"
                       style={{
-                        backgroundColor: isHead
-                          ? '#15803D'
+                        background: isHead
+                          ? 'radial-gradient(circle at 35% 30%, #22C55E, #14532D)'
                           : isBody
-                          ? '#22C55E'
+                          ? 'radial-gradient(circle at 35% 30%, #4ADE80, #16A34A)'
                           : apple
-                          ? apple.color
+                          ? `radial-gradient(circle at 32% 28%, rgba(255,255,255,0.45), ${apple.color} 45%, rgba(15,23,42,0.28) 100%)`
                           : 'var(--surface-alt)',
                         color: isHead || isBody || apple ? '#FFFFFF' : 'var(--text)',
-                        borderRadius: isHead ? '40%' : apple ? '9999px' : '8px',
+                        borderRadius: isHead ? '42%' : apple ? '9999px' : '8px',
+                        boxShadow: apple ? 'inset -2px -3px 6px rgba(0,0,0,0.28)' : undefined,
                       }}
                     >
                       {isHead ? (
                         <span
-                          className="text-[11px] leading-none"
+                          className="inline-flex items-center justify-center gap-1"
                           aria-label="Snake"
                           style={{
                             transform:
@@ -403,10 +404,15 @@ export const SnakeQuizGame: React.FC<Props> = ({
                                 : undefined,
                           }}
                         >
-                          👀
+                          <span className="h-1.5 w-1.5 rounded-full bg-white flex items-center justify-end pr-[1px]">
+                            <span className="h-0.5 w-0.5 rounded-full bg-slate-900" />
+                          </span>
+                          <span className="h-1.5 w-1.5 rounded-full bg-white flex items-center justify-end pr-[1px]">
+                            <span className="h-0.5 w-0.5 rounded-full bg-slate-900" />
+                          </span>
                         </span>
                       ) : apple ? (
-                        <span>{apple.label}</span>
+                        <span className="drop-shadow-sm">{apple.label}</span>
                       ) : null}
                     </div>
                   );

@@ -32,7 +32,7 @@ export const en: TranslationDict = {
     searchPlaceholder: 'Search any topic (e.g., addition, fairy tales, robot)...',
     searchButton: 'Search',
     clearSearch: 'Clear',
-    subjectsHeading: '10 school subjects',
+    subjectsHeading: '9 school subjects',
     starsEarned: 'stars',
     readyTopicsCount: 'ready topic',
     teacherShortcutTitle: 'Teacher topic builder',
@@ -132,7 +132,6 @@ export const en: TranslationDict = {
       'scale-balance': 'Scale Balance',
       'reaction-balance': 'Reaction Balancer',
       'compare-ops': '4-Ops Comparison',
-      'planet-order': 'Planet Ordering',
     },
     difficulty: {
       label: 'Level',
@@ -267,15 +266,6 @@ export const en: TranslationDict = {
       leftSide: 'Left side',
       rightSide: 'Right side',
       equalHint: 'Evaluate both expressions and compare their values',
-    },
-    planetOrder: {
-      sunTitle: 'The Sun',
-      orbitHint: 'Tap a celestial body, then place it into its orbital slot from the Sun (1–8)',
-      checkOrder: 'Check Order',
-      clearOrder: 'Reset Orbits',
-      availableBodies: 'Celestial Bodies',
-      slotLabel: 'Orbit',
-      wrongSlotHint: 'Some planets are out of order — check distance from the Sun!',
     },
     teamSetup: {
       title: 'How many teams are playing?',

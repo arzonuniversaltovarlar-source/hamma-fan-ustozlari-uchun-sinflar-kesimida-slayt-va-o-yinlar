@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Shield, Sparkles, Trophy, Zap } from 'lucide-react';
+import { Crosshair, Shield, Sparkles, Trophy, Zap } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useTeamSession } from '../context/TeamSessionContext';
 import { getLocalizedText } from '../i18n';
@@ -262,7 +262,7 @@ export const MeteorBlastGame: React.FC<Props> = ({
       const praise = t.games.correctPraise[qIndex % t.games.correctPraise.length];
       setFeedback({
         type: 'correct',
-        message: `${team.emoji} ${team.name}: ${praise} ${t.games.meteorBlast.blastHit}`,
+        message: `${team.name}: ${praise} ${t.games.meteorBlast.blastHit}`,
       });
       advanceAfterHit(shield);
     } else {
@@ -270,7 +270,7 @@ export const MeteorBlastGame: React.FC<Props> = ({
       setBlockedTeams((prev) => prev.map((b, i) => (i === teamIdx ? true : b)));
       setFeedback({
         type: 'wrong',
-        message: `${team.emoji} ${team.name}: ${t.games.tryAgain}`,
+        message: `${team.name}: ${t.games.tryAgain}`,
       });
       window.setTimeout(() => {
         setBlockedTeams((prev) => prev.map((b, i) => (i === teamIdx ? false : b)));
@@ -335,7 +335,7 @@ export const MeteorBlastGame: React.FC<Props> = ({
           <div className="flex flex-col gap-2 max-w-[1380px] w-full mx-auto">
             {/* Top Target & Shield Banner */}
             <div
-              className="rounded-2xl border-2 px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2"
+              className="shrink-0 rounded-2xl border-2 px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2"
               style={{
                 backgroundColor: 'var(--surface)',
                 borderColor: 'var(--border)',
@@ -371,11 +371,11 @@ export const MeteorBlastGame: React.FC<Props> = ({
               </span>
             </div>
 
-            {/* Cosmic Falling Meteor Sky */}
+            {/* Falling Meteor Sky */}
             <div
-              className="relative rounded-2xl border-2 overflow-hidden select-none"
+              className="shrink-0 relative rounded-2xl border-2 overflow-hidden select-none"
               style={{
-                height: teamCount > 1 ? 'clamp(165px, 27dvh, 250px)' : 'clamp(210px, 34dvh, 300px)',
+                height: teamCount > 1 ? 'clamp(135px, 21dvh, 210px)' : 'clamp(210px, 34dvh, 300px)',
                 background: 'linear-gradient(180deg, #0B102E 0%, #1B2256 68%, #2B1F54 100%)',
                 borderColor: 'var(--border)',
               }}
@@ -504,7 +504,7 @@ export const MeteorBlastGame: React.FC<Props> = ({
                         color: isHit ? 'var(--success)' : 'var(--text)',
                       }}
                     >
-                      <span>🚀</span>
+                      <Crosshair className="w-4 h-4 opacity-70" />
                       <span>{getLocalizedText(opt, lang)}</span>
                     </button>
                   );
@@ -514,14 +514,14 @@ export const MeteorBlastGame: React.FC<Props> = ({
 
             {/* Simultaneous Multi-Team Laser Turret Pads */}
             {teamCount > 1 && teamSession && (
-              <div className={`grid gap-2 ${teamGridCols}`}>
+              <div className={`shrink-0 grid gap-2 ${teamGridCols}`}>
                 {teamSession.teams.map((team, tIdx) => {
                   const isWinner = roundWinner === tIdx;
                   const isBlocked = blockedTeams[tIdx];
                   return (
                     <div
                       key={team.id}
-                      className="flex flex-col gap-1.5 rounded-2xl border-3 p-2 transition-all"
+                      className="flex flex-col gap-1 rounded-2xl border-3 p-1.5 sm:p-2 transition-all"
                       style={{
                         backgroundColor: 'var(--surface)',
                         borderColor: isWinner ? 'var(--success)' : team.color,
@@ -529,10 +529,15 @@ export const MeteorBlastGame: React.FC<Props> = ({
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span
-                          className="inline-flex items-center gap-1 font-heading text-xs sm:text-sm font-extrabold truncate"
+                          className="inline-flex items-center gap-1.5 font-heading text-xs sm:text-sm font-extrabold truncate"
                           style={{ color: team.color }}
                         >
-                          <span>{team.emoji}</span>
+                          <span
+                            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-white"
+                            style={{ backgroundColor: team.color }}
+                          >
+                            {tIdx + 1}
+                          </span>
                           <span className="truncate">{team.name}</span>
                         </span>
                         <span className="inline-flex items-center gap-0.5 font-heading text-sm font-extrabold tabular-nums">
@@ -541,7 +546,7 @@ export const MeteorBlastGame: React.FC<Props> = ({
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 gap-1.5">
+                      <div className={`grid gap-1 ${teamCount <= 3 ? 'grid-cols-2' : 'grid-cols-1'}`}>
                         {current.options.map((opt, oIdx) => (
                           <button
                             key={`mb-team-${tIdx}-${current.id}-${oIdx}`}
@@ -554,14 +559,14 @@ export const MeteorBlastGame: React.FC<Props> = ({
                             onClick={(e) => {
                               if (e.detail === 0) handleTeamBlast(tIdx, oIdx);
                             }}
-                            className={`btn-tactile touch-manipulation rounded-xl border-2 border-b-4 px-2 py-1.5 font-heading font-extrabold disabled:opacity-45 ${
+                            className={`btn-tactile touch-manipulation rounded-xl border-2 border-b-4 px-2 py-1 font-heading font-extrabold disabled:opacity-45 ${
                               whiteboard
                                 ? teamCount >= 4
-                                  ? 'text-sm sm:text-base min-h-[48px]'
-                                  : 'text-base sm:text-lg min-h-[54px]'
+                                  ? 'text-sm min-h-[42px]'
+                                  : 'text-base min-h-[46px]'
                                 : teamCount >= 4
-                                ? 'text-xs sm:text-sm min-h-[42px]'
-                                : 'text-sm sm:text-base min-h-[48px]'
+                                ? 'text-xs sm:text-sm min-h-[38px]'
+                                : 'text-sm sm:text-base min-h-[42px]'
                             }`}
                             style={{
                               backgroundColor:

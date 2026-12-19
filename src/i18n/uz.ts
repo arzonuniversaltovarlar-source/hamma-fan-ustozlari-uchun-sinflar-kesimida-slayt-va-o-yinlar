@@ -32,7 +32,7 @@ export const uz: TranslationDict = {
     searchPlaceholder: 'Mavzuni qidiring (masalan: qoʻshish, ertak, robot)...',
     searchButton: 'Qidirish',
     clearSearch: 'Tozalash',
-    subjectsHeading: '10 ta oʻquv fani',
+    subjectsHeading: '9 ta oʻquv fani',
     starsEarned: 'yulduz',
     readyTopicsCount: 'tayyor mavzu',
     teacherShortcutTitle: 'Oʻqituvchilar uchun konstruktor',
@@ -132,7 +132,6 @@ export const uz: TranslationDict = {
       'scale-balance': 'Tarozi muvozanati',
       'reaction-balance': 'Reaksiya tenglashtirish',
       'compare-ops': '4 amal taqqoslash',
-      'planet-order': 'Sayyoralar tartibi',
     },
     difficulty: {
       label: 'Daraja',
@@ -267,15 +266,6 @@ export const uz: TranslationDict = {
       leftSide: 'Chap ifoda',
       rightSide: 'Oʻng ifoda',
       equalHint: 'Har ikki ifoda qiymatini hisoblab solishtiring',
-    },
-    planetOrder: {
-      sunTitle: 'Quyosh',
-      orbitHint: 'Sayyorani bosing, soʻng uning Quyoshdan tartib oʻrniga qoʻying (1–8)',
-      checkOrder: 'Tartibni tekshirish',
-      clearOrder: 'Qayta joylashtirish',
-      availableBodies: 'Osmon jismlari',
-      slotLabel: '-oʻrin',
-      wrongSlotHint: 'Baʼzi sayyoralar oʻrni almashib qoldi — Quyoshdan masofani tekshiring!',
     },
     teamSetup: {
       title: 'Nechta jamoa oʻynaydi?',

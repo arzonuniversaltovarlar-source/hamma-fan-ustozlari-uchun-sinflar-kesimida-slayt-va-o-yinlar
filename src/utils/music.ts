@@ -188,14 +188,6 @@ const TRACK_PROFILES: Record<GameType, TrackProfile> = {
     bass: [43, null, 55, 43, 48, null, 60, 48, 45, null, 57, 45, 50, null, 43, null],
     percussion: ['kick', 'hat', 'kick', null, 'kick', 'hat', 'kick', 'hat', 'kick', 'hat', 'kick', null, 'kick', 'hat', 'kick', null],
   },
-  'planet-order': {
-    baseBpm: 110,
-    leadWave: 'sine',
-    bassWave: 'triangle',
-    melody: [64, 67, 71, null, 76, 74, 71, null, 69, 72, 76, null, 79, 76, 74, null],
-    bass: [40, null, 52, null, 45, null, 57, null, 48, null, 60, null, 47, null, 59, null],
-    percussion: ['kick', null, null, 'hat', 'kick', null, null, 'hat', 'kick', null, null, 'hat', 'kick', null, 'hat', null],
-  },
 };
 
 function midiToFreq(midi: number): number {

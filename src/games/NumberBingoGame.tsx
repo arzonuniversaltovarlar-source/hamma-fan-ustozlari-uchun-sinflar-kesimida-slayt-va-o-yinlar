@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { motion } from 'motion/react';
-import { Grid3X3, Sparkles, Trophy } from 'lucide-react';
+import { Check, Grid3X3, Sparkles, Trophy } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useTeamSession } from '../context/TeamSessionContext';
 import { getLocalizedText } from '../i18n';
@@ -292,7 +292,7 @@ export const NumberBingoGame: React.FC<Props> = ({
       const praise = t.games.correctPraise[qIndex % t.games.correctPraise.length];
       setFeedback({
         type: 'correct',
-        message: `${team.emoji} ${team.name}: ${praise} ${getLocalizedText(
+        message: `${team.name}: ${praise} ${getLocalizedText(
           current.question.explanation,
           lang
         )}`,
@@ -303,7 +303,7 @@ export const NumberBingoGame: React.FC<Props> = ({
       setBlockedTeams((prev) => prev.map((b, i) => (i === teamIdx ? true : b)));
       setFeedback({
         type: 'wrong',
-        message: `${team.emoji} ${team.name}: ${t.games.tryAgain}`,
+        message: `${team.name}: ${t.games.tryAgain}`,
       });
       window.setTimeout(() => {
         setBlockedTeams((prev) => prev.map((b, i) => (i === teamIdx ? false : b)));
@@ -363,7 +363,7 @@ export const NumberBingoGame: React.FC<Props> = ({
           <div className="flex flex-col gap-2 max-w-[1380px] w-full mx-auto">
             {/* Target Equation & Bingo Line Counter */}
             <div
-              className="rounded-2xl border-2 px-4 py-2 flex flex-wrap items-center justify-between gap-2"
+              className="shrink-0 rounded-2xl border-2 px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2"
               style={{
                 backgroundColor: 'var(--surface)',
                 borderColor: 'var(--border)',
@@ -393,24 +393,24 @@ export const NumberBingoGame: React.FC<Props> = ({
               <motion.div
                 initial={{ scale: 0.85, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                className="rounded-xl py-1.5 px-4 text-center font-heading font-extrabold text-lg sm:text-2xl text-white shadow-md"
+                className="shrink-0 rounded-xl py-1.5 px-4 text-center font-heading font-extrabold text-lg sm:text-2xl text-white shadow-md"
                 style={{ backgroundColor: '#F59E0B' }}
               >
-                🎉 {bingoBanner} +20
+                {bingoBanner} +20
               </motion.div>
             )}
 
             {/* Shared Bingo Card */}
             <div
-              className="rounded-2xl border-2 p-2.5 sm:p-3 mx-auto w-full"
+              className="shrink-0 rounded-2xl border-2 p-2 sm:p-2.5 mx-auto w-full"
               style={{
-                maxWidth: teamCount > 1 ? '560px' : '640px',
+                maxWidth: teamCount > 1 ? '480px' : '640px',
                 backgroundColor: 'var(--surface)',
                 borderColor: 'var(--border)',
               }}
             >
               <div
-                className={`grid gap-1.5 sm:gap-2 ${
+                className={`grid gap-1.5 ${
                   bingoData.gridSize === 3 ? 'grid-cols-3' : 'grid-cols-4'
                 }`}
               >
@@ -444,11 +444,11 @@ export const NumberBingoGame: React.FC<Props> = ({
                       animate={{ scale: isJustWon ? [1, 1.09, 1] : 1 }}
                       disabled={teamCount > 1 || owner !== null || roundWinner !== null}
                       onClick={() => handleSoloCellTap(idx)}
-                      className={`btn-tactile rounded-xl border-2 border-b-4 font-heading font-extrabold flex flex-col items-center justify-center px-1.5 transition-all ${
+                      className={`btn-tactile rounded-xl border-2 border-b-4 font-heading font-extrabold flex flex-col items-center justify-center px-1 transition-all ${
                         teamCount > 1
                           ? bingoData.gridSize === 4
-                            ? 'min-h-[42px] sm:min-h-[48px] text-xs sm:text-base'
-                            : 'min-h-[48px] sm:min-h-[56px] text-sm sm:text-lg'
+                            ? 'min-h-[34px] sm:min-h-[40px] text-xs sm:text-sm'
+                            : 'min-h-[40px] sm:min-h-[46px] text-sm sm:text-base'
                           : bingoData.gridSize === 4
                           ? whiteboard
                             ? 'min-h-[62px] text-base sm:text-xl'
@@ -467,9 +467,11 @@ export const NumberBingoGame: React.FC<Props> = ({
                         {getLocalizedText(cell.answer, lang)}
                       </span>
                       {claimedTeam && (
-                        <span className="text-[11px] leading-none mt-0.5">{claimedTeam.emoji}</span>
+                        <span className="text-[10px] font-black leading-none mt-0.5 opacity-90">
+                          T{(owner ?? 0) + 1}
+                        </span>
                       )}
-                      {isClaimedSolo && <span className="text-[11px] leading-none mt-0.5">★</span>}
+                      {isClaimedSolo && <Check className="w-3 h-3 mt-0.5" />}
                     </motion.button>
                   );
                 })}
@@ -478,14 +480,14 @@ export const NumberBingoGame: React.FC<Props> = ({
 
             {/* Simultaneous Multi-Team Answer Buzzers to Claim Bingo Cells */}
             {teamCount > 1 && teamSession && (
-              <div className={`grid gap-2 ${teamGridCols}`}>
+              <div className={`shrink-0 grid gap-2 ${teamGridCols}`}>
                 {teamSession.teams.map((team, tIdx) => {
                   const isWinner = roundWinner === tIdx;
                   const isBlocked = blockedTeams[tIdx];
                   return (
                     <div
                       key={team.id}
-                      className="flex flex-col gap-1.5 rounded-2xl border-3 p-2 transition-all"
+                      className="flex flex-col gap-1 rounded-2xl border-3 p-1.5 sm:p-2 transition-all"
                       style={{
                         backgroundColor: 'var(--surface)',
                         borderColor: isWinner ? 'var(--success)' : team.color,
@@ -493,10 +495,15 @@ export const NumberBingoGame: React.FC<Props> = ({
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span
-                          className="inline-flex items-center gap-1 font-heading text-xs sm:text-sm font-extrabold truncate"
+                          className="inline-flex items-center gap-1.5 font-heading text-xs sm:text-sm font-extrabold truncate"
                           style={{ color: team.color }}
                         >
-                          <span>{team.emoji}</span>
+                          <span
+                            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-white"
+                            style={{ backgroundColor: team.color }}
+                          >
+                            {tIdx + 1}
+                          </span>
                           <span className="truncate">{team.name}</span>
                         </span>
                         <span className="inline-flex items-center gap-0.5 font-heading text-sm font-extrabold tabular-nums">
@@ -504,7 +511,7 @@ export const NumberBingoGame: React.FC<Props> = ({
                           {team.score}
                         </span>
                       </div>
-                      <div className="grid grid-cols-1 gap-1.5">
+                      <div className={`grid gap-1 ${teamCount <= 3 ? 'grid-cols-2' : 'grid-cols-1'}`}>
                         {current.teamOptions.map((opt, oIdx) => {
                           const isTarget = opt.cellIdx === current.targetCellIdx;
                           return (
@@ -519,14 +526,14 @@ export const NumberBingoGame: React.FC<Props> = ({
                               onClick={(e) => {
                                 if (e.detail === 0) handleTeamTap(tIdx, opt.cellIdx);
                               }}
-                              className={`btn-tactile touch-manipulation rounded-xl border-2 border-b-4 px-2 py-1.5 font-heading font-extrabold disabled:opacity-45 ${
+                              className={`btn-tactile touch-manipulation rounded-xl border-2 border-b-4 px-2 py-1 font-heading font-extrabold disabled:opacity-45 ${
                                 whiteboard
                                   ? teamCount >= 4
-                                    ? 'text-sm sm:text-base min-h-[48px]'
-                                    : 'text-base sm:text-lg min-h-[54px]'
+                                    ? 'text-sm min-h-[42px]'
+                                    : 'text-base min-h-[46px]'
                                   : teamCount >= 4
-                                  ? 'text-xs sm:text-sm min-h-[42px]'
-                                  : 'text-sm sm:text-base min-h-[46px]'
+                                  ? 'text-xs sm:text-sm min-h-[38px]'
+                                  : 'text-sm sm:text-base min-h-[40px]'
                               }`}
                               style={{
                                 backgroundColor:

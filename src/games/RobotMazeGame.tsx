@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUp, CornerUpLeft, CornerUpRight, Play, RotateCcw, Undo2 } from 'lucide-react';
+import { ArrowUp, Bot, CornerUpLeft, CornerUpRight, Flag, Play, RotateCcw, Star, Undo2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getLocalizedText } from '../i18n';
 import { Difficulty, GameConfig, GradeLevel } from '../types/curriculum';
@@ -241,23 +241,26 @@ export const RobotMazeGame: React.FC<Props> = ({
                           : isGoal
                           ? 'var(--success-bg)'
                           : 'var(--surface-alt)',
+                        backgroundImage: isWall
+                          ? 'repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 10px), repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 14px)'
+                          : undefined,
                         borderColor: isGoal ? 'var(--success)' : 'var(--border)',
                       }}
                     >
                       {isRobot ? (
                         <span
-                          className="inline-block transition-transform duration-200"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white shadow transition-transform duration-200"
                           style={{ transform: `rotate(${DIR_ROTATION[robotPos.dir]}deg)` }}
                           aria-label="Robot"
                         >
-                          🤖
+                          <Bot className="w-5 h-5" />
                         </span>
                       ) : isGoal ? (
-                        <span aria-label="Goal">🏁</span>
+                        <Flag className="w-6 h-6 text-emerald-600" aria-label="Goal" />
                       ) : isWall ? (
-                        <span aria-hidden="true">🧱</span>
+                        <span className="sr-only">Wall</span>
                       ) : hasStar ? (
-                        <span className="text-base opacity-80" aria-hidden="true">⭐</span>
+                        <Star className="w-5 h-5 text-amber-500 fill-amber-400" aria-hidden="true" />
                       ) : null}
                     </div>
                   );

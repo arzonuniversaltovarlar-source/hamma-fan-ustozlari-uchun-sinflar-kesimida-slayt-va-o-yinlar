@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Rocket, Trophy } from 'lucide-react';
+import { Flag, Rocket, Trophy } from 'lucide-react';
 import { motion } from 'motion/react';
+import { CountingVisualGrid } from '../components/NaturalVisual';
 import { useApp } from '../context/AppContext';
 import { useTeamSession } from '../context/TeamSessionContext';
 import { getLocalizedText } from '../i18n';
@@ -164,7 +165,7 @@ export const QuizRaceGame: React.FC<Props> = ({
       const praise = t.games.correctPraise[qIndex % t.games.correctPraise.length];
       setFeedback({
         type: 'correct',
-        message: `${team.emoji} ${team.name}: ${praise} ${getLocalizedText(current.explanation, lang)}`,
+        message: `${team.name}: ${praise} ${getLocalizedText(current.explanation, lang)}`,
       });
       window.setTimeout(() => {
         if (qIndex + 1 >= questions.length) {
@@ -182,7 +183,7 @@ export const QuizRaceGame: React.FC<Props> = ({
       setBlockedTeams((prev) => prev.map((b, i) => (i === teamIdx ? true : b)));
       setFeedback({
         type: 'wrong',
-        message: `${team.emoji} ${team.name}: ${t.games.tryAgain}`,
+        message: `${team.name}: ${t.games.tryAgain}`,
       });
       window.setTimeout(() => {
         setBlockedTeams((prev) => prev.map((b, i) => (i === teamIdx ? false : b)));
@@ -247,10 +248,16 @@ export const QuizRaceGame: React.FC<Props> = ({
                   return (
                     <div key={team.id} className="flex items-center gap-2">
                       <span
-                        className="w-22 sm:w-28 shrink-0 text-xs font-extrabold truncate"
+                        className="w-22 sm:w-28 shrink-0 text-xs font-extrabold truncate inline-flex items-center gap-1"
                         style={{ color: team.color }}
                       >
-                        {team.emoji} {team.name}
+                        <span
+                          className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-black text-white"
+                          style={{ backgroundColor: team.color }}
+                        >
+                          {idx + 1}
+                        </span>
+                        <span className="truncate">{team.name}</span>
                       </span>
                       <div className="relative flex-1 h-6 flex items-center">
                         <div className="w-full h-2.5 rounded-full bg-[var(--surface-alt)] overflow-hidden">
@@ -272,7 +279,7 @@ export const QuizRaceGame: React.FC<Props> = ({
                           <Rocket className="w-3.5 h-3.5 rotate-45" />
                         </motion.div>
                       </div>
-                      <span className="text-sm shrink-0" aria-hidden="true">🏁</span>
+                      <Flag className="w-4 h-4 shrink-0 text-slate-600" aria-hidden="true" />
                     </div>
                   );
                 })
@@ -293,7 +300,7 @@ export const QuizRaceGame: React.FC<Props> = ({
                   >
                     <Rocket className="w-5 h-5 rotate-45" />
                   </motion.div>
-                  <span className="ml-2 text-lg shrink-0" aria-hidden="true">🏁</span>
+                  <Flag className="ml-2 w-5 h-5 shrink-0 text-slate-600" aria-hidden="true" />
                 </div>
               )}
             </div>
@@ -308,11 +315,11 @@ export const QuizRaceGame: React.FC<Props> = ({
               }}
             >
               {current.visualEmoji && current.visualCount && (
-                <div className="mb-1 flex flex-wrap items-center justify-center gap-1.5 text-2xl sm:text-3xl">
-                  {Array.from({ length: current.visualCount }).map((_, idx) => (
-                    <span key={idx}>{current.visualEmoji}</span>
-                  ))}
-                </div>
+                <CountingVisualGrid
+                  token={current.visualEmoji}
+                  count={current.visualCount}
+                  compact={teamCount > 1}
+                />
               )}
 
               <h2
@@ -371,10 +378,15 @@ export const QuizRaceGame: React.FC<Props> = ({
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span
-                          className="inline-flex items-center gap-1 font-heading text-xs sm:text-sm font-extrabold truncate"
+                          className="inline-flex items-center gap-1.5 font-heading text-xs sm:text-sm font-extrabold truncate"
                           style={{ color: team.color }}
                         >
-                          <span>{team.emoji}</span>
+                          <span
+                            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-white"
+                            style={{ backgroundColor: team.color }}
+                          >
+                            {tIdx + 1}
+                          </span>
                           <span className="truncate">{team.name}</span>
                         </span>
                         <span className="inline-flex items-center gap-0.5 font-heading text-sm font-extrabold tabular-nums">

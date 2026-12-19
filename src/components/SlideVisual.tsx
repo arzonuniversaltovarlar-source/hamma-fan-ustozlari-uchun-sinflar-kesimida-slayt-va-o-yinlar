@@ -1,4 +1,21 @@
 import React from 'react';
+import {
+  Bike,
+  Cpu,
+  Droplets,
+  Flame,
+  Gauge,
+  Keyboard,
+  Leaf,
+  Lightbulb,
+  Monitor,
+  Rabbit,
+  Rocket,
+  Snowflake,
+  Sun,
+  Trees,
+  Wind,
+} from 'lucide-react';
 import { MEDIA_ASSETS } from '../assets/media';
 import { SlideVisualId } from '../types/curriculum';
 
@@ -6,28 +23,23 @@ export const SlideVisual: React.FC<{ visual?: SlideVisualId }> = ({ visual }) =>
   switch (visual) {
     case 'numbers-dots':
       return (
-        <div className="w-full max-w-lg rounded-3xl border-2 border-[var(--border)] bg-[var(--surface-alt)] p-3.5 sm:p-4">
-          <div className="grid grid-cols-5 gap-2">
-            {[
-              { n: 1, icon: '🍎', bg: '#FEE2E2', border: '#EF4444' },
-              { n: 2, icon: '🍓', bg: '#FCE7F3', border: '#EC4899' },
-              { n: 3, icon: '🍊', bg: '#FFEDD5', border: '#F97316' },
-              { n: 4, icon: '🍐', bg: '#DCFCE7', border: '#22C55E' },
-              { n: 5, icon: '⭐', bg: '#FEF3C7', border: '#F59E0B' },
-            ].map((item) => (
+        <div className="w-full max-w-lg rounded-3xl border-2 border-[var(--border)] overflow-hidden bg-[var(--surface-alt)] shadow-sm">
+          <div className="h-36 sm:h-40 w-full overflow-hidden">
+            <img
+              src={MEDIA_ASSETS.realFruits}
+              alt="Fresh fruits for counting"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="grid grid-cols-5 gap-1.5 p-2.5 text-center">
+            {[1, 2, 3, 4, 5].map((n) => (
               <div
-                key={item.n}
-                className="flex flex-col items-center justify-between gap-1.5 rounded-2xl border-2 p-2 shadow-sm"
-                style={{ backgroundColor: item.bg, borderColor: item.border }}
+                key={n}
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] py-1.5 font-heading text-lg sm:text-xl font-extrabold"
+                style={{ color: 'var(--primary)' }}
               >
-                <span className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900">
-                  {item.n}
-                </span>
-                <div className="flex flex-wrap items-center justify-center gap-0.5 min-h-[36px] text-sm sm:text-base">
-                  {Array.from({ length: item.n }).map((_, i) => (
-                    <span key={i}>{item.icon}</span>
-                  ))}
-                </div>
+                {n}
               </div>
             ))}
           </div>
@@ -127,45 +139,24 @@ export const SlideVisual: React.FC<{ visual?: SlideVisualId }> = ({ visual }) =>
 
     case 'fraction-pizza-visual':
       return (
-        <svg viewBox="0 0 260 120" className="w-full max-w-[290px] h-auto" aria-hidden="true">
-          {/* Wooden peel */}
-          <circle cx="66" cy="60" r="52" fill="#D99B58" stroke="#854D0E" strokeWidth="3" />
-          {/* Crust */}
-          <circle cx="66" cy="60" r="44" fill="#E6A15C" stroke="#B45309" strokeWidth="2.5" />
-          {/* 4 slices, 3 cheesy pepperoni + 1 empty crust */}
-          {[0, 1, 2, 3].map((idx) => {
-            const a1 = (idx * Math.PI) / 2 - Math.PI / 2;
-            const a2 = ((idx + 1) * Math.PI) / 2 - Math.PI / 2;
-            const r = 38;
-            const x1 = 66 + r * Math.cos(a1);
-            const y1 = 60 + r * Math.sin(a1);
-            const x2 = 66 + r * Math.cos(a2);
-            const y2 = 60 + r * Math.sin(a2);
-            const mid = (a1 + a2) / 2;
-            const filled = idx < 3;
-            return (
-              <g key={idx}>
-                <path
-                  d={`M 66 60 L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} Z`}
-                  fill={filled ? '#FDE047' : '#FFF7ED'}
-                  stroke="#9A3412"
-                  strokeWidth="2"
-                />
-                {filled && (
-                  <>
-                    <circle cx={66 + 22 * Math.cos(mid)} cy={60 + 22 * Math.sin(mid)} r="5.5" fill="#DC2626" />
-                    <circle cx={66 + 12 * Math.cos(mid + 0.25)} cy={60 + 12 * Math.sin(mid + 0.25)} r="2.2" fill="#16A34A" />
-                  </>
-                )}
-              </g>
-            );
-          })}
-          {/* Fraction badge */}
-          <rect x="142" y="22" width="104" height="76" rx="16" fill="#FFFBEB" stroke="#F59E0B" strokeWidth="2.5" />
-          <text x="194" y="54" textAnchor="middle" fill="#DC2626" fontSize="26" fontWeight="900">3</text>
-          <line x1="170" y1="62" x2="218" y2="62" stroke="#1E293B" strokeWidth="3.5" strokeLinecap="round" />
-          <text x="194" y="86" textAnchor="middle" fill="#1E293B" fontSize="26" fontWeight="900">4</text>
-        </svg>
+        <div className="flex items-center justify-center gap-4 rounded-2xl border-2 border-[var(--border)] bg-[var(--surface-alt)] p-3 max-w-sm mx-auto">
+          <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border-2 border-amber-700/40 shadow-md">
+            <img
+              src={MEDIA_ASSETS.realPizza}
+              alt="Fresh pizza divided into quarters"
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover scale-125"
+            />
+            {/* Clean quarter cut hairlines */}
+            <div className="absolute inset-y-0 left-1/2 -translate-x-[1px] w-[2px] bg-white/80" />
+            <div className="absolute inset-x-0 top-1/2 -translate-y-[1px] h-[2px] bg-white/80" />
+          </div>
+          <div className="rounded-2xl border-2 border-amber-500/60 bg-[var(--surface)] px-5 py-2.5 text-center shadow-sm">
+            <div className="font-heading text-3xl font-extrabold text-rose-600 leading-none">3</div>
+            <div className="my-1 h-[3px] w-10 mx-auto rounded-full bg-[var(--text)]" />
+            <div className="font-heading text-3xl font-extrabold leading-none">4</div>
+          </div>
+        </div>
       );
 
     case 'algebra-balance':
@@ -223,23 +214,33 @@ export const SlideVisual: React.FC<{ visual?: SlideVisualId }> = ({ visual }) =>
 
     case 'fairy-tale-book':
       return (
-        <svg viewBox="0 0 220 96" className="w-full max-w-[240px] h-auto" aria-hidden="true">
-          <path d="M20 20 C65 12 95 16 110 28 C125 16 155 12 200 20 V80 C155 72 125 76 110 86 C95 76 65 72 20 80 Z" fill="#FEF3C7" stroke="#D97706" strokeWidth="3" />
-          <line x1="110" y1="28" x2="110" y2="85" stroke="#D97706" strokeWidth="3" />
-          <circle cx="65" cy="46" r="14" fill="#FDE68A" />
-          <text x="65" y="52" textAnchor="middle" fontSize="18">🏰</text>
-          <text x="155" y="54" textAnchor="middle" fontSize="22">✨</text>
-        </svg>
+        <div className="w-full max-w-sm rounded-2xl border-2 border-[var(--border)] overflow-hidden bg-[var(--surface-alt)] shadow-sm">
+          <img
+            src={MEDIA_ASSETS.realSchoolSupplies}
+            alt="Open hardcover book and wooden pencils"
+            referrerPolicy="no-referrer"
+            className="h-36 w-full object-cover"
+          />
+        </div>
       );
 
     case 'computer-setup':
       return (
-        <div className="flex flex-wrap items-center justify-center gap-3 text-lg font-bold">
-          <span className="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-2">⌨️ Input</span>
+        <div className="flex flex-wrap items-center justify-center gap-3 text-sm sm:text-base font-bold">
+          <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-3.5 py-2">
+            <Keyboard className="w-4 h-4 text-sky-600" />
+            Input
+          </span>
           <span aria-hidden="true">→</span>
-          <span className="rounded-xl border-2 border-[var(--primary)] bg-[var(--surface)] px-3 py-2 font-extrabold">🧠 CPU</span>
+          <span className="inline-flex items-center gap-2 rounded-xl border-2 border-[var(--primary)] bg-[var(--surface)] px-3.5 py-2 font-extrabold">
+            <Cpu className="w-4 h-4 text-indigo-600" />
+            CPU
+          </span>
           <span aria-hidden="true">→</span>
-          <span className="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-2">🖥️ Output</span>
+          <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-3.5 py-2">
+            <Monitor className="w-4 h-4 text-emerald-600" />
+            Output
+          </span>
         </div>
       );
 
@@ -306,40 +307,56 @@ export const SlideVisual: React.FC<{ visual?: SlideVisualId }> = ({ visual }) =>
 
     case 'living-nature':
       return (
-        <div className="flex items-center justify-center gap-4 text-3xl sm:text-4xl">
-          <span title="Tree">🌳</span>
-          <span title="Butterfly">🦋</span>
-          <span title="Sun">☀️</span>
-          <span title="Water">💧</span>
+        <div className="flex items-center justify-center gap-3">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
+            <Trees className="w-6 h-6" />
+          </span>
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-green-100 text-green-700">
+            <Leaf className="w-6 h-6" />
+          </span>
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">
+            <Sun className="w-6 h-6" />
+          </span>
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-sky-600">
+            <Droplets className="w-6 h-6" />
+          </span>
         </div>
       );
 
     case 'science-ecosystems':
       return (
-        <div className="flex flex-wrap items-center justify-center gap-2.5 text-sm sm:text-base font-bold">
-          <span className="rounded-xl bg-amber-100 text-amber-900 px-3 py-1.5">☀️ Quyosh</span>
+        <div className="flex flex-wrap items-center justify-center gap-2 text-sm font-bold">
+          <span className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 text-amber-900 px-3 py-1.5">
+            <Sun className="w-4 h-4" /> Quyosh
+          </span>
           <span>→</span>
-          <span className="rounded-xl bg-emerald-100 text-emerald-900 px-3 py-1.5">🌿 Oʻsimlik</span>
+          <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-100 text-emerald-900 px-3 py-1.5">
+            <Leaf className="w-4 h-4" /> Oʻsimlik
+          </span>
           <span>→</span>
-          <span className="rounded-xl bg-sky-100 text-sky-900 px-3 py-1.5">🐇 Oʻtxoʻr</span>
+          <span className="inline-flex items-center gap-1.5 rounded-xl bg-sky-100 text-sky-900 px-3 py-1.5">
+            <Rabbit className="w-4 h-4" /> Oʻtxoʻr
+          </span>
           <span>→</span>
-          <span className="rounded-xl bg-rose-100 text-rose-900 px-3 py-1.5">🦊 Yirtqich</span>
+          <span className="inline-flex items-center gap-1.5 rounded-xl bg-rose-100 text-rose-900 px-3 py-1.5">
+            <Flame className="w-4 h-4" /> Yirtqich
+          </span>
         </div>
       );
 
     case 'states-of-matter':
       return (
         <div className="grid grid-cols-3 gap-2.5 w-full max-w-[300px] text-center">
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
-            <div className="text-2xl">🧊</div>
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2.5 flex flex-col items-center gap-1">
+            <Snowflake className="w-6 h-6 text-sky-500" />
             <div className="text-xs font-bold">0 °C</div>
           </div>
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
-            <div className="text-2xl">💧</div>
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2.5 flex flex-col items-center gap-1">
+            <Droplets className="w-6 h-6 text-blue-600" />
             <div className="text-xs font-bold">20 °C</div>
           </div>
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
-            <div className="text-2xl">💨</div>
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2.5 flex flex-col items-center gap-1">
+            <Wind className="w-6 h-6 text-slate-500" />
             <div className="text-xs font-bold">100 °C</div>
           </div>
         </div>
@@ -362,24 +379,30 @@ export const SlideVisual: React.FC<{ visual?: SlideVisualId }> = ({ visual }) =>
 
     case 'motion-track':
       return (
-        <svg viewBox="0 0 280 76" className="w-full max-w-[300px] h-auto" aria-hidden="true">
-          <line x1="16" y1="54" x2="264" y2="54" stroke="#94A3B8" strokeWidth="4" strokeDasharray="8 6" strokeLinecap="round" />
-          <text x="32" y="42" fontSize="24">🐢</text>
-          <text x="125" y="42" fontSize="24">🚲</text>
-          <text x="222" y="42" fontSize="24">🚀</text>
-        </svg>
+        <div className="flex items-center justify-between gap-4 w-full max-w-[300px] border-b-4 border-dashed border-slate-400 pb-2 px-3">
+          <span className="flex flex-col items-center gap-1 text-xs font-bold text-slate-600">
+            <Gauge className="w-6 h-6 text-slate-500" /> v₁
+          </span>
+          <span className="flex flex-col items-center gap-1 text-xs font-bold text-emerald-700">
+            <Bike className="w-6 h-6 text-emerald-600" /> v₂
+          </span>
+          <span className="flex flex-col items-center gap-1 text-xs font-bold text-indigo-700">
+            <Rocket className="w-6 h-6 text-indigo-600" /> v₃
+          </span>
+        </div>
       );
 
     case 'physics-circuits':
       return (
-        <svg viewBox="0 0 260 100" className="w-full max-w-[270px] h-auto" aria-hidden="true">
-          <rect x="44" y="20" width="172" height="60" rx="10" fill="none" stroke="#F59E0B" strokeWidth="4" />
-          <rect x="26" y="34" width="36" height="32" rx="6" fill="#1E293B" />
-          <text x="44" y="55" textAnchor="middle" fill="#FDE047" fontSize="16" fontWeight="900">+ −</text>
-          <circle cx="216" cy="50" r="16" fill="#FEF08A" stroke="#CA8A04" strokeWidth="3" />
-          <text x="216" y="56" textAnchor="middle" fontSize="18">💡</text>
-          <text x="130" y="16" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="800">I = U / R</text>
-        </svg>
+        <div className="flex items-center justify-center gap-4 rounded-2xl border-2 border-amber-500/60 bg-[var(--surface-alt)] px-5 py-3">
+          <div className="rounded-lg bg-slate-800 px-3 py-1.5 font-mono text-sm font-black text-amber-300">
+            + −
+          </div>
+          <span className="font-heading text-sm font-extrabold">I = U / R</span>
+          <div className="h-10 w-10 rounded-full bg-amber-100 border-2 border-amber-500 flex items-center justify-center">
+            <Lightbulb className="w-5 h-5 text-amber-600" />
+          </div>
+        </div>
       );
 
     case 'russian-alphabet-strokes':
@@ -468,36 +491,52 @@ export const SlideVisual: React.FC<{ visual?: SlideVisualId }> = ({ visual }) =>
 
     case 'ru-school-world':
       return (
-        <div className="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-extrabold">
-          <span className="rounded-xl border-2 border-indigo-400 bg-indigo-50 text-indigo-900 px-3 py-2">🎒 Мой портфель</span>
-          <span className="rounded-xl border-2 border-rose-400 bg-rose-50 text-rose-900 px-3 py-2">✏️ Моя ручка</span>
-          <span className="rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-900 px-3 py-2">🍎 Моё яблоко</span>
+        <div className="w-full max-w-md rounded-2xl border-2 border-[var(--border)] overflow-hidden bg-[var(--surface-alt)]">
+          <img
+            src={MEDIA_ASSETS.realSchoolSupplies}
+            alt="School notebook, pencils, and wooden ruler"
+            referrerPolicy="no-referrer"
+            className="h-32 w-full object-cover"
+          />
+          <div className="flex flex-wrap items-center justify-center gap-2 p-2.5 text-xs sm:text-sm font-extrabold">
+            <span className="rounded-xl border border-indigo-400 bg-indigo-50 text-indigo-900 px-3 py-1">Мой портфель</span>
+            <span className="rounded-xl border border-rose-400 bg-rose-50 text-rose-900 px-3 py-1">Моя ручка</span>
+            <span className="rounded-xl border border-amber-400 bg-amber-50 text-amber-900 px-3 py-1">Моё яблоко</span>
+          </div>
         </div>
       );
 
     case 'ru-health-routine':
       return (
-        <div className="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-extrabold">
-          <span className="rounded-xl border-2 border-sky-400 bg-sky-50 text-sky-900 px-3 py-2">🧼 Умываться</span>
-          <span className="rounded-xl border-2 border-emerald-400 bg-emerald-50 text-emerald-900 px-3 py-2">🥕 Овощи</span>
-          <span className="rounded-xl border-2 border-orange-400 bg-orange-50 text-orange-900 px-3 py-2">🧥 Одежда</span>
+        <div className="w-full max-w-md rounded-2xl border-2 border-[var(--border)] overflow-hidden bg-[var(--surface-alt)]">
+          <img
+            src={MEDIA_ASSETS.realFruits}
+            alt="Fresh fruits for healthy routine"
+            referrerPolicy="no-referrer"
+            className="h-32 w-full object-cover"
+          />
+          <div className="flex flex-wrap items-center justify-center gap-2 p-2.5 text-xs sm:text-sm font-extrabold">
+            <span className="rounded-xl border border-sky-400 bg-sky-50 text-sky-900 px-3 py-1">Умываться</span>
+            <span className="rounded-xl border border-emerald-400 bg-emerald-50 text-emerald-900 px-3 py-1">Овощи и фрукты</span>
+            <span className="rounded-xl border border-orange-400 bg-orange-50 text-orange-900 px-3 py-1">Одежда</span>
+          </div>
         </div>
       );
 
     case 'ru-animals-holidays':
       return (
         <div className="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-extrabold">
-          <span className="rounded-xl border-2 border-emerald-400 bg-emerald-50 text-emerald-900 px-3 py-2">🌸 Навруз</span>
-          <span className="rounded-xl border-2 border-indigo-400 bg-indigo-50 text-indigo-900 px-3 py-2">🚀 Космос</span>
-          <span className="rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-900 px-3 py-2">🐄 🦊 Животные</span>
+          <span className="rounded-xl border-2 border-emerald-400 bg-emerald-50 text-emerald-900 px-3 py-2">Навруз</span>
+          <span className="rounded-xl border-2 border-indigo-400 bg-indigo-50 text-indigo-900 px-3 py-2">Космос</span>
+          <span className="rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-900 px-3 py-2">Животные</span>
         </div>
       );
 
     case 'ru-uzbekistan-tales':
       return (
         <div className="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-extrabold">
-          <span className="rounded-xl border-2 border-cyan-400 bg-cyan-50 text-cyan-900 px-3 py-2">🇺🇿 Ташкент · Самарканд</span>
-          <span className="rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-900 px-3 py-2">📖 Сказка о дружбе</span>
+          <span className="rounded-xl border-2 border-cyan-400 bg-cyan-50 text-cyan-900 px-3 py-2">Ташкент · Самарканд</span>
+          <span className="rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-900 px-3 py-2">Сказка о дружбе</span>
         </div>
       );
 
@@ -562,57 +601,6 @@ export const SlideVisual: React.FC<{ visual?: SlideVisualId }> = ({ visual }) =>
         </div>
       );
 
-    case 'astro-solar-system':
-      return (
-        <div className="w-full max-w-lg rounded-2xl border-2 border-slate-700 overflow-hidden bg-slate-950 text-white">
-          <div className="h-40 sm:h-44 w-full overflow-hidden">
-            <img
-              src={MEDIA_ASSETS.astroSolar}
-              alt="Solar system planets in orbit"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="px-3 py-2 text-center text-xs font-extrabold text-amber-200 tracking-wide">
-            ☀ Merkuriy · Venera · Yer · Mars · Yupiter · Saturn · Uran · Neptun
-          </div>
-        </div>
-      );
-
-    case 'astro-galaxy':
-      return (
-        <div className="w-full max-w-lg rounded-2xl border-2 border-slate-700 overflow-hidden bg-slate-950 text-white">
-          <div className="h-40 sm:h-44 w-full overflow-hidden">
-            <img
-              src={MEDIA_ASSETS.astroGalaxy}
-              alt="Spiral galaxy deep space astrophotography"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="px-3 py-2 text-center text-xs font-extrabold text-indigo-200 tracking-wide">
-            Somon Yoʻli · Andromeda · Spiral &amp; Elliptik galaktikalar
-          </div>
-        </div>
-      );
-
-    case 'astro-comet':
-      return (
-        <div className="w-full max-w-lg rounded-2xl border-2 border-slate-700 overflow-hidden bg-slate-950 text-white">
-          <div className="h-40 sm:h-44 w-full overflow-hidden">
-            <img
-              src={MEDIA_ASSETS.astroComet}
-              alt="Comet with glowing coma and twin tails"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="px-3 py-2 text-center text-xs font-extrabold text-cyan-200 tracking-wide">
-            Yadro (muz + chang) · Koma · Quyoshdan qarama-qarshi ion &amp; chang dumi
-          </div>
-        </div>
-      );
-
     case 'ona-tili-lexics':
       return (
         <div className="w-full max-w-lg rounded-2xl border-2 border-[var(--border)] bg-[var(--surface-alt)] p-3 grid grid-cols-3 gap-2 text-center">
@@ -648,10 +636,13 @@ export const SlideVisual: React.FC<{ visual?: SlideVisualId }> = ({ visual }) =>
 
     default:
       return (
-        <div className="flex items-center justify-center gap-3 text-3xl">
-          <span>📘</span>
-          <span>✏️</span>
-          <span>⭐</span>
+        <div className="w-full max-w-xs rounded-2xl border-2 border-[var(--border)] overflow-hidden bg-[var(--surface-alt)] shadow-sm">
+          <img
+            src={MEDIA_ASSETS.realSchoolSupplies}
+            alt="Study desk supplies"
+            referrerPolicy="no-referrer"
+            className="h-28 w-full object-cover"
+          />
         </div>
       );
   }

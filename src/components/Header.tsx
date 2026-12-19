@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Award,
+  LayoutGrid,
   Monitor,
   Moon,
   PlusCircle,
@@ -83,6 +84,38 @@ export const Header: React.FC = () => {
 
         {/* Primary quick nav + controls */}
         <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/ai-assistant"
+            onClick={() => playClick(soundEnabled)}
+            className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 px-3 py-2 text-sm font-extrabold whitespace-nowrap shrink-0 ${
+              location.pathname.startsWith('/ai-assistant') ? 'ring-2 ring-[var(--accent)]' : ''
+            }`}
+            style={{
+              backgroundColor: location.pathname.startsWith('/ai-assistant') ? 'var(--primary)' : 'var(--accent)',
+              borderColor: location.pathname.startsWith('/ai-assistant') ? 'var(--primary-shadow)' : 'var(--accent-shadow)',
+              color: location.pathname.startsWith('/ai-assistant') ? 'var(--primary-fg)' : 'var(--accent-fg)',
+            }}
+          >
+            <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{lang === 'uz' ? 'AI Yordamchi' : lang === 'ru' ? 'AI Помощник' : 'AI Assistant'}</span>
+          </Link>
+
+          <Link
+            to="/memory-match"
+            onClick={() => playClick(soundEnabled)}
+            className={`btn-tactile inline-flex items-center gap-1.5 rounded-xl border-2 px-3 py-2 text-sm font-extrabold whitespace-nowrap shrink-0 ${
+              location.pathname.startsWith('/memory-match') ? 'ring-2 ring-[var(--accent)]' : ''
+            }`}
+            style={{
+              backgroundColor: location.pathname.startsWith('/memory-match') ? 'var(--primary)' : 'var(--surface-alt)',
+              borderColor: location.pathname.startsWith('/memory-match') ? 'var(--primary-shadow)' : 'var(--border)',
+              color: location.pathname.startsWith('/memory-match') ? 'var(--primary-fg)' : 'var(--text)',
+            }}
+          >
+            <LayoutGrid className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{lang === 'uz' ? 'Memory Match' : lang === 'ru' ? 'Память' : 'Memory Match'}</span>
+          </Link>
+
           <Link
             to="/create"
             onClick={() => playClick(soundEnabled)}

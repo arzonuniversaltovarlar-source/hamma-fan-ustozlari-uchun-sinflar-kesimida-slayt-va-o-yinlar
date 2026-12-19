@@ -17,8 +17,7 @@ export type SubjectId =
   | 'english'
   | 'science'
   | 'chemistry'
-  | 'physics'
-  | 'astronomy';
+  | 'physics';
 
 export type GameType =
   | 'quiz-race'
@@ -42,8 +41,7 @@ export type GameType =
   | 'number-bingo'
   | 'scale-balance'
   | 'reaction-balance'
-  | 'compare-ops'
-  | 'planet-order';
+  | 'compare-ops';
 
 export interface LocalizedText {
   uz: string;
@@ -90,9 +88,6 @@ export type SlideVisualId =
   | 'chem-reactions'
   | 'geometry-shapes-2d-3d'
   | 'geometry-perimeter-area'
-  | 'astro-solar-system'
-  | 'astro-galaxy'
-  | 'astro-comet'
   | 'ona-tili-lexics'
   | 'ona-tili-syntax'
   | 'custom-sparkles';
@@ -256,35 +251,6 @@ export interface CompareOpsItem {
   hint: LocalizedText;
 }
 
-export interface PlanetOrderSlot {
-  id: string;
-  name: LocalizedText;
-  subtitle: LocalizedText;
-  diameterKm: string;
-  distanceLabel: string;
-  kind: 'rocky' | 'gas' | 'ice' | 'comet' | 'galaxy';
-  visualId:
-    | 'mercury'
-    | 'venus'
-    | 'earth'
-    | 'mars'
-    | 'jupiter'
-    | 'saturn'
-    | 'uranus'
-    | 'neptune'
-    | 'comet'
-    | 'moon'
-    | 'sun';
-}
-
-export interface PlanetOrderPuzzle {
-  id: string;
-  prompt: LocalizedText;
-  items: PlanetOrderSlot[]; // Correct order index 0..n-1
-  explanation: LocalizedText;
-  hint: LocalizedText;
-}
-
 export interface GameConfig {
   id: string;
   type: GameType;
@@ -303,7 +269,6 @@ export interface GameConfig {
   balancePuzzles?: BalancePuzzle[];
   reactionPuzzles?: ReactionPuzzle[];
   compareOpsItems?: CompareOpsItem[];
-  planetOrderPuzzles?: PlanetOrderPuzzle[];
   /** When set, math problems are dynamically generated scaled to the exact selected grade (0-9) */
   dynamicMathMode?: 'add-sub' | 'mult-div' | 'fractions-pct' | 'algebra-upper' | 'grade-arcade';
   /** Enables dynamic 4-operation expression comparison scaled by grade */

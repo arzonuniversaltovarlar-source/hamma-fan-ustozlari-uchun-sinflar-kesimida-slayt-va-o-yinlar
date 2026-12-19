@@ -32,7 +32,7 @@ export const ru: TranslationDict = {
     searchPlaceholder: 'Поиск темы (например: сложение, сказки, робот)...',
     searchButton: 'Найти',
     clearSearch: 'Очистить',
-    subjectsHeading: '10 школьных предметов',
+    subjectsHeading: '9 школьных предметов',
     starsEarned: 'звёзд',
     readyTopicsCount: 'готовая тема',
     teacherShortcutTitle: 'Конструктор для учителей',
@@ -132,7 +132,6 @@ export const ru: TranslationDict = {
       'scale-balance': 'Равновесие весов',
       'reaction-balance': 'Уравнивание реакций',
       'compare-ops': 'Сравнение 4 действий',
-      'planet-order': 'Порядок планет',
     },
     difficulty: {
       label: 'Сложность',
@@ -267,15 +266,6 @@ export const ru: TranslationDict = {
       leftSide: 'Левое выражение',
       rightSide: 'Правое выражение',
       equalHint: 'Вычислите оба выражения и сравните их значения',
-    },
-    planetOrder: {
-      sunTitle: 'Солнце',
-      orbitHint: 'Нажмите на планету и поставьте её на верную орбиту от Солнца (1–8)',
-      checkOrder: 'Проверить порядок',
-      clearOrder: 'Переставить заново',
-      availableBodies: 'Небесные тела',
-      slotLabel: '-я орбита',
-      wrongSlotHint: 'Некоторые планеты не на своих орбитах — проверьте порядок от Солнца!',
     },
     teamSetup: {
       title: 'Сколько команд играет?',

@@ -14,7 +14,6 @@ import { MatchPairsGame } from './MatchPairsGame';
 import { MemoryCardsGame } from './MemoryCardsGame';
 import { MeteorBlastGame } from './MeteorBlastGame';
 import { NumberBingoGame } from './NumberBingoGame';
-import { PlanetOrderGame } from './PlanetOrderGame';
 import { PutInOrderGame } from './PutInOrderGame';
 import { QuizRaceGame } from './QuizRaceGame';
 import { ReactionBalanceGame } from './ReactionBalanceGame';
@@ -105,8 +104,6 @@ const ActiveGameSwitch: React.FC<GameRunnerProps> = (props) => {
       return <ReactionBalanceGame {...props} />;
     case 'compare-ops':
       return <CompareOpsGame {...props} />;
-    case 'planet-order':
-      return <PlanetOrderGame {...props} />;
   }
 };
 

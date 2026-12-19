@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { Trophy, Zap } from 'lucide-react';
+import { Flag, Trophy, Zap } from 'lucide-react';
+import { CountingVisualGrid } from '../components/NaturalVisual';
 import { useApp } from '../context/AppContext';
 import { useTeamSession } from '../context/TeamSessionContext';
 import { getLocalizedText } from '../i18n';
@@ -21,31 +22,36 @@ interface Props {
   onExit: () => void;
 }
 
-const CarSvg: React.FC<{ bodyColor: string; accentColor: string; turbo?: boolean }> = ({
+const CarBadge: React.FC<{ bodyColor: string; turbo?: boolean; label?: string }> = ({
   bodyColor,
-  accentColor,
   turbo = false,
+  label,
 }) => (
-  <svg viewBox="0 0 88 42" className="w-11 sm:w-13 h-auto drop-shadow-sm" aria-hidden="true">
+  <div className="relative flex items-center">
     {turbo && (
-      <g>
-        <polygon points="10,20 0,15 4,21 0,27" fill="#FF6B2C" />
-        <polygon points="12,21 4,18 6,21 4,24" fill="#FFD166" />
-      </g>
+      <span
+        className="w-4 h-2 -mr-1 rounded-l-full opacity-90 blur-[1px]"
+        style={{ background: 'linear-gradient(90deg, #F59E0B, #EF4444)' }}
+        aria-hidden="true"
+      />
     )}
-    <path
-      d="M14 26 L18 15 C20 11 25 9 32 9 L51 9 C57 9 61 12 64 17 L76 19 C81 20 83 23 83 27 L83 31 C83 33 81 34 78 34 L14 34 C11 34 10 32 10 29 Z"
-      fill={bodyColor}
-    />
-    <path d="M27 12 L48 12 L57 18 L24 18 Z" fill="#E0F2FE" />
-    <rect x="39" y="12" width="3" height="6" fill={bodyColor} />
-    <rect x="16" y="22" width="58" height="3.5" rx="1.5" fill={accentColor} />
-    <ellipse cx="80" cy="24" rx="2.5" ry="2" fill="#FEF08A" />
-    <circle cx="26" cy="34" r="6.5" fill="#1E293B" />
-    <circle cx="26" cy="34" r="2.8" fill="#E2E8F0" />
-    <circle cx="66" cy="34" r="6.5" fill="#1E293B" />
-    <circle cx="66" cy="34" r="2.8" fill="#E2E8F0" />
-  </svg>
+    <div
+      className="relative h-6 w-12 sm:h-7 sm:w-14 rounded-lg border border-white/50 shadow-[0_6px_12px_rgba(0,0,0,0.45)] flex items-center justify-center overflow-hidden"
+      style={{
+        background: `linear-gradient(180deg, ${bodyColor} 0%, ${bodyColor} 58%, rgba(15,23,42,0.55) 100%)`,
+      }}
+      aria-hidden="true"
+    >
+      {/* Windshield sheen */}
+      <span className="absolute right-2 top-1 bottom-1 w-3 rounded-sm bg-gradient-to-b from-sky-100/90 to-slate-800/70" />
+      <span className="absolute left-1 top-1 h-1 w-6 rounded-full bg-white/40" />
+      {label && (
+        <span className="relative z-10 text-[10px] font-black text-white mr-3 drop-shadow">
+          {label}
+        </span>
+      )}
+    </div>
+  </div>
 );
 
 export const CarRaceGame: React.FC<Props> = ({
@@ -200,7 +206,7 @@ export const CarRaceGame: React.FC<Props> = ({
       const praise = t.games.correctPraise[qIndex % t.games.correctPraise.length];
       setFeedback({
         type: 'correct',
-        message: `${team.emoji} ${team.name}: ${praise} ${getLocalizedText(current.explanation, lang)}`,
+        message: `${team.name}: ${praise} ${getLocalizedText(current.explanation, lang)}`,
       });
 
       window.setTimeout(() => {
@@ -220,7 +226,7 @@ export const CarRaceGame: React.FC<Props> = ({
       setBlockedTeams((prev) => prev.map((b, i) => (i === teamIdx ? true : b)));
       setFeedback({
         type: 'wrong',
-        message: `${team.emoji} ${team.name}: ${t.games.tryAgain}`,
+        message: `${team.name}: ${t.games.tryAgain}`,
       });
       window.setTimeout(() => {
         setBlockedTeams((prev) => prev.map((b, i) => (i === teamIdx ? false : b)));
@@ -285,7 +291,7 @@ export const CarRaceGame: React.FC<Props> = ({
             >
               <div className="flex items-center justify-between gap-2 mb-1.5 text-xs sm:text-sm font-extrabold">
                 <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--primary)' }}>
-                  <span>🏎️</span>
+                  <Flag className="w-4 h-4" />
                   <span>
                     {teamCount > 1 ? t.games.teamSetup.firstWinsHint : t.games.carRace.youLabel}
                   </span>
@@ -335,17 +341,17 @@ export const CarRaceGame: React.FC<Props> = ({
                             className="text-[11px] font-extrabold z-10 px-1.5 py-0.5 rounded-md text-white shadow-sm"
                             style={{ backgroundColor: team.color }}
                           >
-                            {team.emoji} {team.name}
+                            {idx + 1}. {team.name}
                           </span>
                           <motion.div
-                            animate={{ left: `${Math.max(14, pct)}%` }}
+                            animate={{ left: `${Math.max(18, pct)}%` }}
                             transition={{ type: 'spring', stiffness: 150, damping: 18 }}
-                            className="absolute top-0 flex items-center"
+                            className="absolute top-0.5 flex items-center"
                           >
-                            <CarSvg
+                            <CarBadge
                               bodyColor={team.color}
-                              accentColor="#FFFFFF"
                               turbo={boosted}
+                              label={String(idx + 1)}
                             />
                           </motion.div>
                         </div>
@@ -358,9 +364,9 @@ export const CarRaceGame: React.FC<Props> = ({
                       <motion.div
                         animate={{ left: `${Math.min(playerProgress * 0.84, 84)}%` }}
                         transition={{ type: 'spring', stiffness: 140, damping: 18 }}
-                        className="absolute top-0.5 flex items-center"
+                        className="absolute top-1 flex items-center"
                       >
-                        <CarSvg bodyColor="#4F5DFF" accentColor="#FFB020" turbo={turboTeamIdx !== null} />
+                        <CarBadge bodyColor="#2563EB" turbo={turboTeamIdx !== null} label="1" />
                       </motion.div>
                     </div>
                     <div
@@ -374,9 +380,9 @@ export const CarRaceGame: React.FC<Props> = ({
                       <motion.div
                         animate={{ left: `${Math.min(rivalProgress * 0.82, 82)}%` }}
                         transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-                        className="absolute top-0.5 flex items-center opacity-90"
+                        className="absolute top-1 flex items-center opacity-90"
                       >
-                        <CarSvg bodyColor="#10B981" accentColor="#ECFDF5" />
+                        <CarBadge bodyColor="#059669" label="2" />
                       </motion.div>
                     </div>
                   </>
@@ -394,11 +400,11 @@ export const CarRaceGame: React.FC<Props> = ({
               }}
             >
               {current.visualEmoji && current.visualCount && (
-                <div className="mb-1 flex flex-wrap items-center justify-center gap-1.5 text-2xl sm:text-3xl">
-                  {Array.from({ length: current.visualCount }).map((_, idx) => (
-                    <span key={idx}>{current.visualEmoji}</span>
-                  ))}
-                </div>
+                <CountingVisualGrid
+                  token={current.visualEmoji}
+                  count={current.visualCount}
+                  compact={teamCount > 1}
+                />
               )}
 
               <h2
@@ -460,10 +466,15 @@ export const CarRaceGame: React.FC<Props> = ({
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span
-                          className="inline-flex items-center gap-1 font-heading text-xs sm:text-sm font-extrabold truncate"
+                          className="inline-flex items-center gap-1.5 font-heading text-xs sm:text-sm font-extrabold truncate"
                           style={{ color: team.color }}
                         >
-                          <span>{team.emoji}</span>
+                          <span
+                            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-white"
+                            style={{ backgroundColor: team.color }}
+                          >
+                            {tIdx + 1}
+                          </span>
                           <span className="truncate">{team.name}</span>
                         </span>
                         <span className="inline-flex items-center gap-0.5 font-heading text-sm font-extrabold tabular-nums">

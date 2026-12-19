@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { Home } from 'lucide-react';
+import { Hammer, Home } from 'lucide-react';
+import { MEDIA_ASSETS } from '../assets/media';
+import { CountingVisualGrid } from '../components/NaturalVisual';
 import { useApp } from '../context/AppContext';
 import { getLocalizedText } from '../i18n';
 import { Difficulty, GameConfig, GradeLevel } from '../types/curriculum';
@@ -21,118 +23,46 @@ interface Props {
 
 const TOTAL_HOUSE_STAGES = 8;
 
-const HouseIllustration: React.FC<{ builtStages: number }> = ({ builtStages }) => (
-  <svg viewBox="0 0 320 210" className="w-full max-w-[300px] h-auto mx-auto block" aria-hidden="true">
-    {/* Sky background */}
-    <rect x="0" y="0" width="320" height="210" rx="22" fill="#E0F2FE" />
-    {/* Soft clouds */}
-    <g fill="#FFFFFF" opacity="0.85">
-      <circle cx="56" cy="42" r="14" />
-      <circle cx="72" cy="40" r="18" />
-      <circle cx="88" cy="44" r="12" />
-      <circle cx="220" cy="48" r="11" />
-      <circle cx="234" cy="46" r="14" />
-    </g>
-    {/* Ground lawn */}
-    <rect x="0" y="166" width="320" height="44" rx="8" fill="#4ADE80" />
-    <rect x="0" y="166" width="320" height="8" fill="#22C55E" opacity="0.55" />
-
-    {/* Stage 8: Sun & Flag */}
-    {builtStages >= 8 && (
-      <motion.g initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
-        <circle cx="272" cy="42" r="20" fill="#FACC15" />
-        <circle cx="272" cy="42" r="26" fill="#FDE047" opacity="0.35" />
-        {/* Flag on roof */}
-        <line x1="160" y1="32" x2="160" y2="54" stroke="#475569" strokeWidth="3" />
-        <polygon points="160,32 184,39 160,46" fill="#EF4444" />
-      </motion.g>
-    )}
-
-    {/* Stage 6: Chimney */}
-    {builtStages >= 6 && (
-      <motion.g initial={{ y: -12, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
-        <rect x="196" y="54" width="22" height="36" rx="3" fill="#B45309" />
-        <rect x="193" y="50" width="28" height="6" rx="2" fill="#78350F" />
-        <circle cx="208" cy="40" r="5" fill="#CBD5E1" opacity="0.8" />
-        <circle cx="215" cy="30" r="6.5" fill="#CBD5E1" opacity="0.65" />
-      </motion.g>
-    )}
-
-    {/* Stage 1: Foundation */}
-    {builtStages >= 1 && (
-      <motion.rect
-        initial={{ scaleX: 0.4, opacity: 0 }}
-        animate={{ scaleX: 1, opacity: 1 }}
-        x="86"
-        y="156"
-        width="148"
-        height="16"
-        rx="4"
-        fill="#64748B"
+const HousePhotoProgress: React.FC<{ builtStages: number }> = ({ builtStages }) => {
+  const revealPct = Math.max(0, Math.min(100, (builtStages / TOTAL_HOUSE_STAGES) * 100));
+  return (
+    <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border-2 border-[var(--border)] bg-slate-200 shadow-inner">
+      {/* Subtle blueprint ghost underneath so learners see what is being built */}
+      <img
+        src={MEDIA_ASSETS.realHouse}
+        alt=""
+        referrerPolicy="no-referrer"
+        className="absolute inset-0 w-full h-full object-cover opacity-20 grayscale"
       />
-    )}
-
-    {/* Stage 2: Walls */}
-    {builtStages >= 2 && (
-      <motion.rect
-        initial={{ y: 16, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        x="94"
-        y="94"
-        width="132"
-        height="64"
-        rx="4"
-        fill="#FEF3C7"
-        stroke="#F59E0B"
-        strokeWidth="2.5"
-      />
-    )}
-
-    {/* Stage 3: Windows */}
-    {builtStages >= 3 && (
-      <motion.g initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
-        <rect x="106" y="108" width="26" height="24" rx="4" fill="#7DD3FC" stroke="#0284C7" strokeWidth="2.5" />
-        <line x1="119" y1="108" x2="119" y2="132" stroke="#0284C7" strokeWidth="2" />
-        <line x1="106" y1="120" x2="132" y2="120" stroke="#0284C7" strokeWidth="2" />
-
-        <rect x="188" y="108" width="26" height="24" rx="4" fill="#7DD3FC" stroke="#0284C7" strokeWidth="2.5" />
-        <line x1="201" y1="108" x2="201" y2="132" stroke="#0284C7" strokeWidth="2" />
-        <line x1="188" y1="120" x2="214" y2="120" stroke="#0284C7" strokeWidth="2" />
-      </motion.g>
-    )}
-
-    {/* Stage 4: Door */}
-    {builtStages >= 4 && (
-      <motion.g initial={{ scaleY: 0.4, opacity: 0 }} animate={{ scaleY: 1, opacity: 1 }}>
-        <rect x="145" y="114" width="30" height="44" rx="6" fill="#92400E" />
-        <circle cx="168" cy="136" r="2.8" fill="#FACC15" />
-      </motion.g>
-    )}
-
-    {/* Stage 5: Roof */}
-    {builtStages >= 5 && (
-      <motion.polygon
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        points="80,96 160,48 240,96"
-        fill="#EF4444"
-        stroke="#B91C1C"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-    )}
-
-    {/* Stage 7: Tree & Garden */}
-    {builtStages >= 7 && (
-      <motion.g initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
-        <rect x="38" y="132" width="12" height="36" rx="3" fill="#78350F" />
-        <circle cx="44" cy="120" r="20" fill="#16A34A" />
-        <circle cx="33" cy="126" r="14" fill="#22C55E" />
-        <circle cx="55" cy="126" r="14" fill="#22C55E" />
-      </motion.g>
-    )}
-  </svg>
-);
+      {/* Crisp photorealistic house revealed bottom-to-top stage by stage */}
+      <motion.div
+        initial={false}
+        animate={{ clipPath: `inset(${100 - revealPct}% 0 0 0)` }}
+        transition={{ duration: 0.45, ease: 'easeOut' }}
+        className="absolute inset-0"
+      >
+        <img
+          src={MEDIA_ASSETS.realHouse}
+          alt="Modern family house construction progress"
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover"
+        />
+      </motion.div>
+      {/* Active construction horizon line */}
+      {builtStages > 0 && builtStages < TOTAL_HOUSE_STAGES && (
+        <motion.div
+          initial={false}
+          animate={{ bottom: `${revealPct}%` }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="absolute inset-x-0 h-[3px] bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]"
+        />
+      )}
+      <div className="absolute top-2 right-2 rounded-lg bg-slate-900/75 px-2 py-0.5 text-[11px] font-extrabold text-white tabular-nums backdrop-blur-sm">
+        {Math.round(revealPct)}%
+      </div>
+    </div>
+  );
+};
 
 export const BuildHouseGame: React.FC<Props> = ({
   game,
@@ -290,13 +220,14 @@ export const BuildHouseGame: React.FC<Props> = ({
                 </span>
               </div>
 
-              <HouseIllustration builtStages={mappedStages} />
+              <HousePhotoProgress builtStages={mappedStages} />
 
               <div
-                className="w-full rounded-2xl px-3 py-2 text-center text-xs sm:text-sm font-extrabold"
+                className="w-full rounded-2xl px-3 py-2 text-center text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-1.5"
                 style={{ backgroundColor: 'var(--surface-alt)', color: 'var(--text)' }}
               >
-                🔨 {nextPartName}
+                <Hammer className="w-4 h-4 text-amber-600 shrink-0" />
+                <span>{nextPartName}</span>
               </div>
             </div>
 
@@ -310,11 +241,10 @@ export const BuildHouseGame: React.FC<Props> = ({
               }}
             >
               {current.visualEmoji && current.visualCount && (
-                <div className="mb-3 flex flex-wrap items-center justify-center gap-2 text-3xl sm:text-4xl">
-                  {Array.from({ length: current.visualCount }).map((_, idx) => (
-                    <span key={idx}>{current.visualEmoji}</span>
-                  ))}
-                </div>
+                <CountingVisualGrid
+                  token={current.visualEmoji}
+                  count={current.visualCount}
+                />
               )}
 
               <h2

@@ -375,7 +375,7 @@ export const ReactionBalanceGame: React.FC<Props> = ({
       const praise = t.games.correctPraise[pIndex % t.games.correctPraise.length];
       setFeedback({
         type: 'correct',
-        message: `${team.emoji} ${team.name}: ${praise} ${getLocalizedText(current.explanation, lang)}`,
+        message: `${team.name}: ${praise} ${getLocalizedText(current.explanation, lang)}`,
       });
       advanceRound();
     } else {
@@ -383,7 +383,7 @@ export const ReactionBalanceGame: React.FC<Props> = ({
       setBlockedTeams((prev) => prev.map((b, i) => (i === teamIdx ? true : b)));
       setFeedback({
         type: 'wrong',
-        message: `${team.emoji} ${team.name}: ${t.games.tryAgain}`,
+        message: `${team.name}: ${t.games.tryAgain}`,
       });
       window.setTimeout(() => {
         setBlockedTeams((prev) => prev.map((b, i) => (i === teamIdx ? false : b)));
@@ -613,10 +613,15 @@ export const ReactionBalanceGame: React.FC<Props> = ({
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span
-                          className="inline-flex items-center gap-1 font-heading text-xs sm:text-sm font-extrabold truncate"
+                          className="inline-flex items-center gap-1.5 font-heading text-xs sm:text-sm font-extrabold truncate"
                           style={{ color: team.color }}
                         >
-                          <span>{team.emoji}</span>
+                          <span
+                            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-white"
+                            style={{ backgroundColor: team.color }}
+                          >
+                            {tIdx + 1}
+                          </span>
                           <span className="truncate">{team.name}</span>
                         </span>
                         <span className="inline-flex items-center gap-0.5 font-heading text-sm font-extrabold tabular-nums">

@@ -5,6 +5,7 @@ import { getLocalizedText } from '../i18n';
 import { Difficulty, GameConfig, GradeLevel } from '../types/curriculum';
 import { shuffleArray } from '../utils/shuffle';
 import { playClick, playCorrect, playWrong } from '../utils/sound';
+import { NaturalVisual } from '../components/NaturalVisual';
 import { GameFinishModal } from './GameFinishModal';
 import { GameShell } from './GameShell';
 
@@ -170,8 +171,8 @@ export const WordBuilderGame: React.FC<Props> = ({
               style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
             >
               {current.visualEmoji && (
-                <div className="text-4xl sm:text-5xl mb-2" aria-hidden="true">
-                  {current.visualEmoji}
+                <div className="mb-3 flex justify-center">
+                  <NaturalVisual token={current.visualEmoji} size="xl" />
                 </div>
               )}
               <p className="font-heading text-xl sm:text-2xl font-extrabold">

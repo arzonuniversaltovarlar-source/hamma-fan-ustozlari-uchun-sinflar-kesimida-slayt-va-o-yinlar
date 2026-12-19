@@ -244,15 +244,6 @@ export interface TranslationDict {
       rightSide: string;
       equalHint: string;
     };
-    planetOrder: {
-      sunTitle: string;
-      orbitHint: string;
-      checkOrder: string;
-      clearOrder: string;
-      availableBodies: string;
-      slotLabel: string;
-      wrongSlotHint: string;
-    };
     teamSetup: {
       title: string;
       subtitle: string;

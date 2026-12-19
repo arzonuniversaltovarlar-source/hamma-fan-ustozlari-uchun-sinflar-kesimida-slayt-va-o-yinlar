@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { Trophy, Users, User } from 'lucide-react';
+import { MEDIA_ASSETS } from '../assets/media';
+import { CountingVisualGrid } from '../components/NaturalVisual';
 import { useApp } from '../context/AppContext';
 import { TEAM_PALETTE, useTeamSession } from '../context/TeamSessionContext';
 import { getLocalizedText } from '../i18n';
@@ -22,59 +24,6 @@ interface Props {
 }
 
 type TugMode = 'solo' | 'teams';
-
-/**
- * Illustrated schoolkid puller SVG facing right (mirror with scale(-1, 1) for right side)
- */
-const CartoonPullerSvg: React.FC<{
-  jerseyColor: string;
-  hairColor: string;
-  skinColor: string;
-  numberLabel: string;
-  leaning?: boolean;
-}> = ({ jerseyColor, hairColor, skinColor, numberLabel, leaning = true }) => (
-  <g transform={leaning ? 'rotate(-9 24 44)' : undefined}>
-    {/* Ground shadow */}
-    <ellipse cx="22" cy="70" rx="16" ry="3.5" fill="#1E293B" fillOpacity="0.18" />
-    {/* Sneakers & legs planted firmly */}
-    <path d="M18 48 L7 67" stroke="#1E293B" strokeWidth="5.5" strokeLinecap="round" />
-    <path d="M27 48 L25 67" stroke="#1E293B" strokeWidth="5.5" strokeLinecap="round" />
-    <ellipse cx="6" cy="68" rx="6" ry="3.2" fill="#FFFFFF" stroke="#1E293B" strokeWidth="1.8" />
-    <ellipse cx="26" cy="68" rx="6" ry="3.2" fill="#FFFFFF" stroke="#1E293B" strokeWidth="1.8" />
-
-    {/* Back arm pulling */}
-    <path d="M16 32 Q12 40 24 38" fill="none" stroke={skinColor} strokeWidth="5" strokeLinecap="round" />
-
-    {/* Team Jersey */}
-    <path
-      d="M11 26 C11 22 33 22 33 26 L31 50 H13 Z"
-      fill={jerseyColor}
-      stroke="#1C2350"
-      strokeWidth="2"
-      strokeLinejoin="round"
-    />
-    <text x="22" y="42" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="900">
-      {numberLabel}
-    </text>
-
-    {/* Head, Hair & Expressive Face */}
-    <circle cx="23" cy="14" r="10.5" fill={skinColor} stroke="#1C2350" strokeWidth="2" />
-    <path
-      d="M12.5 13 C13 4 32 3 33.5 12 C28 9 18 9 12.5 13 Z"
-      fill={hairColor}
-      stroke="#1C2350"
-      strokeWidth="1.6"
-    />
-    {/* Eyes & determined grin */}
-    <circle cx="26.5" cy="13.5" r="1.4" fill="#1E293B" />
-    <path d="M24 18 Q27 20 30 18" fill="none" stroke="#1E293B" strokeWidth="1.6" strokeLinecap="round" />
-    <circle cx="28" cy="16" r="1.8" fill="#FB7185" fillOpacity="0.45" />
-
-    {/* Front arm reaching forward to grip rope */}
-    <path d="M28 31 Q40 34 49 36" fill="none" stroke={skinColor} strokeWidth="5" strokeLinecap="round" />
-    <circle cx="50" cy="36" r="3.6" fill={skinColor} stroke="#1C2350" strokeWidth="1.5" />
-  </g>
-);
 
 export const TugOfWarGame: React.FC<Props> = ({
   game,
@@ -242,7 +191,7 @@ export const TugOfWarGame: React.FC<Props> = ({
 
       setFeedback({
         type: 'correct',
-        message: `${tappingTeam.emoji} ${tappingTeam.name}: ${t.games.correctPraise[0]} ${getLocalizedText(current.explanation, lang)}`,
+        message: `${tappingTeam.name}: ${t.games.correctPraise[0]} ${getLocalizedText(current.explanation, lang)}`,
       });
       window.setTimeout(() => {
         if (qIndex + 1 >= questions.length) {
@@ -260,7 +209,7 @@ export const TugOfWarGame: React.FC<Props> = ({
       setBlockedTeams((prev) => prev.map((b, i) => (i === teamIdx ? true : b)));
       setFeedback({
         type: 'wrong',
-        message: `${tappingTeam.emoji} ${tappingTeam.name}: ${t.games.tryAgain}`,
+        message: `${tappingTeam.name}: ${t.games.tryAgain}`,
       });
       window.setTimeout(() => {
         setBlockedTeams((prev) => prev.map((b, i) => (i === teamIdx ? false : b)));
@@ -367,7 +316,7 @@ export const TugOfWarGame: React.FC<Props> = ({
                 )}
               </div>
 
-              {/* Expressive Illustrated Tug-of-War Lawn Stage */}
+              {/* Real Photorealistic Tug-of-War Arena */}
               <div
                 className="relative rounded-2xl overflow-hidden border"
                 style={{
@@ -375,98 +324,63 @@ export const TugOfWarGame: React.FC<Props> = ({
                   borderColor: 'var(--border)',
                 }}
               >
-                <svg viewBox="0 0 640 118" className="w-full h-20 sm:h-24 block" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="tugSky" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#DBEAFE" stopOpacity="0.45" />
-                      <stop offset="100%" stopColor="#EFF6FF" stopOpacity="0.1" />
-                    </linearGradient>
-                    <linearGradient id="tugGrass" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#4ADE80" />
-                      <stop offset="100%" stopColor="#16A34A" />
-                    </linearGradient>
-                  </defs>
-
-                  <rect x="0" y="0" width="640" height="88" fill="url(#tugSky)" />
-                  <rect x="0" y="86" width="640" height="32" fill="url(#tugGrass)" />
-
-                  {/* Grass tufts & stadium chalk line */}
-                  <path d="M50 88 L56 80 L61 88 M190 88 L195 81 L201 88 M430 88 L435 81 L441 88 M580 88 L586 80 L591 88" fill="#22C55E" />
-                  <line x1="320" y1="12" x2="320" y2="112" stroke="#FFFFFF" strokeWidth="3.5" strokeDasharray="7 5" />
-
-                  {/* Goal flags on left & right */}
-                  <g transform="translate(26, 22)">
-                    <line x1="0" y1="0" x2="0" y2="66" stroke="#64748B" strokeWidth="3" strokeLinecap="round" />
-                    <path d="M2 2 L28 9 L2 18 Z" fill={leftTeam.color} />
-                  </g>
-                  <g transform="translate(614, 22)">
-                    <line x1="0" y1="0" x2="0" y2="66" stroke="#64748B" strokeWidth="3" strokeLinecap="round" />
-                    <path d="M-2 2 L-28 9 L-2 18 Z" fill={rightTeam.color} />
-                  </g>
-
-                  <motion.g
-                    animate={{ x: ropeOffset * 0.9 }}
-                    transition={{ type: 'spring', stiffness: 150, damping: 16 }}
-                  >
-                    {/* Braided hemp rope */}
-                    <line x1="92" y1="54" x2="548" y2="54" stroke="#9A5B25" strokeWidth="9" strokeLinecap="round" />
-                    <line x1="92" y1="54" x2="548" y2="54" stroke="#E6A15C" strokeWidth="5" strokeLinecap="round" />
-                    <line x1="92" y1="54" x2="548" y2="54" stroke="#78350F" strokeWidth="3" strokeDasharray="6 9" />
-
-                    {/* Center marker flag on rope */}
-                    <rect x="313" y="42" width="14" height="22" rx="4" fill="#EF4444" stroke="#FFFFFF" strokeWidth="1.5" />
-                    <polygon points="320,64 311,83 320,76 329,83" fill="#EF4444" />
-
-                    {/* Left Team Pair of Expressive Kids */}
-                    <g transform="translate(56, 18)">
-                      <CartoonPullerSvg
-                        jerseyColor={leftTeam.color}
-                        hairColor="#3B2F2F"
-                        skinColor="#FDE68A"
-                        numberLabel="1"
+                <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-slate-900">
+                  <motion.img
+                    src={MEDIA_ASSETS.realTugOfWar}
+                    alt="School children playing tug of war"
+                    referrerPolicy="no-referrer"
+                    animate={{ x: ropeOffset * 0.25, scale: 1.09 }}
+                    transition={{ type: 'spring', stiffness: 130, damping: 18 }}
+                    className="w-full h-full object-cover object-center"
+                  />
+                  {/* Soft vignette for crisp labels */}
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background:
+                        'linear-gradient(180deg, rgba(15,23,42,0.12) 0%, rgba(15,23,42,0.06) 55%, rgba(15,23,42,0.62) 100%)',
+                    }}
+                  />
+                  {/* Center reference line */}
+                  <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] border-l-2 border-dashed border-white/80 pointer-events-none" />
+                  {/* Live sliding tug-of-war gauge bar */}
+                  <div className="absolute bottom-2 inset-x-4 h-3 rounded-full bg-slate-950/65 border border-white/40 backdrop-blur-sm flex items-center px-1">
+                    <div className="relative w-full h-full">
+                      <div
+                        className="absolute top-0 bottom-0 left-0 rounded-l-full opacity-80"
+                        style={{
+                          width: `${Math.max(0, Math.min(100, 50 - ropeOffset * 0.45))}%`,
+                          backgroundColor: leftTeam.color,
+                        }}
                       />
-                    </g>
-                    <g transform="translate(106, 18)">
-                      <CartoonPullerSvg
-                        jerseyColor={leftTeam.color}
-                        hairColor="#78350F"
-                        skinColor="#FED7AA"
-                        numberLabel="2"
+                      <div
+                        className="absolute top-0 bottom-0 right-0 rounded-r-full opacity-80"
+                        style={{
+                          width: `${Math.max(0, Math.min(100, 50 + ropeOffset * 0.45))}%`,
+                          backgroundColor: rightTeam.color,
+                        }}
                       />
-                    </g>
+                      <motion.div
+                        animate={{ left: `${Math.max(6, Math.min(94, 50 + ropeOffset * 0.44))}%` }}
+                        transition={{ type: 'spring', stiffness: 160, damping: 16 }}
+                        className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-red-600 border-2 border-white shadow-md"
+                      />
+                    </div>
+                  </div>
+                </div>
 
-                    {/* Right Team Pair of Expressive Kids (mirrored facing left) */}
-                    <g transform="translate(584, 18) scale(-1, 1)">
-                      <CartoonPullerSvg
-                        jerseyColor={rightTeam.color}
-                        hairColor="#1E293B"
-                        skinColor="#FED7AA"
-                        numberLabel="1"
-                      />
-                    </g>
-                    <g transform="translate(534, 18) scale(-1, 1)">
-                      <CartoonPullerSvg
-                        jerseyColor={rightTeam.color}
-                        hairColor="#92400E"
-                        skinColor="#FDE68A"
-                        numberLabel="2"
-                      />
-                    </g>
-                  </motion.g>
-                </svg>
-
-                <div className="flex items-center justify-between px-3 py-1 text-xs font-extrabold">
+                <div className="flex items-center justify-between px-3 py-1.5 text-xs font-extrabold">
                   <span style={{ color: leftTeam.color }}>
-                    {mode === 'teams' ? `${leftTeam.emoji} ${leftTeam.name}` : t.games.tugOfWar.pullLeft}
+                    {mode === 'teams' ? leftTeam.name : t.games.tugOfWar.pullLeft}
                   </span>
                   <span style={{ color: rightTeam.color }}>
                     {mode === 'teams'
                       ? activeTeams.length > 2
                         ? activeTeams
                             .slice(1)
-                            .map((tm) => `${tm.emoji} ${tm.name}`)
+                            .map((tm) => tm.name)
                             .join(' · ')
-                        : `${rightTeam.emoji} ${rightTeam.name}`
+                        : rightTeam.name
                       : t.games.tugOfWar.pullRight}
                   </span>
                 </div>
@@ -479,11 +393,11 @@ export const TugOfWarGame: React.FC<Props> = ({
               style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
             >
               {current.visualEmoji && current.visualCount && (
-                <div className="mb-1 flex flex-wrap items-center justify-center gap-1.5 text-2xl sm:text-3xl">
-                  {Array.from({ length: current.visualCount }).map((_, idx) => (
-                    <span key={idx}>{current.visualEmoji}</span>
-                  ))}
-                </div>
+                <CountingVisualGrid
+                  token={current.visualEmoji}
+                  count={current.visualCount}
+                  compact={mode !== 'solo'}
+                />
               )}
               <h2
                 className={`font-heading font-extrabold ${
@@ -541,10 +455,15 @@ export const TugOfWarGame: React.FC<Props> = ({
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span
-                          className="inline-flex items-center gap-1 font-heading text-xs sm:text-sm font-extrabold truncate"
+                          className="inline-flex items-center gap-1.5 font-heading text-xs sm:text-sm font-extrabold truncate"
                           style={{ color: team.color }}
                         >
-                          <span>{team.emoji}</span>
+                          <span
+                            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-white"
+                            style={{ backgroundColor: team.color }}
+                          >
+                            {tIdx + 1}
+                          </span>
                           <span className="truncate">{team.name}</span>
                         </span>
                         <span className="inline-flex items-center gap-0.5 font-heading text-sm font-extrabold tabular-nums">

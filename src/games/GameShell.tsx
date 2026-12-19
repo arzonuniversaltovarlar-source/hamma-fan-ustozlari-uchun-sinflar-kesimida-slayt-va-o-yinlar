@@ -247,10 +247,10 @@ export const GameShell: React.FC<GameShellProps> = ({
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span
-                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs text-white"
-                      style={{ backgroundColor: team.color }}
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-black text-white shadow-sm"
+                      style={{ backgroundColor: isActive ? 'rgba(255,255,255,0.28)' : team.color }}
                     >
-                      {team.emoji}
+                      {idx + 1}
                     </span>
                     <div className="flex flex-col items-start min-w-0 leading-tight">
                       <span className="text-[11px] sm:text-xs font-extrabold truncate max-w-[90px]">
@@ -275,15 +275,21 @@ export const GameShell: React.FC<GameShellProps> = ({
           </div>
           {teamSession.nativeTeamScoring && (
             <p className="text-[11px] font-bold text-center" style={{ color: 'var(--text-muted)' }}>
-              ⚡ {t.games.teamSetup.firstWinsHint}
+              {t.games.teamSetup.firstWinsHint}
             </p>
           )}
         </div>
       )}
 
-      {/* Scrollable Inner Stage (fits without scrolling on desktop/whiteboard; scrolls internally on small phones) */}
-      <div className="flex-1 min-h-0 overflow-y-auto flex flex-col justify-between gap-2.5 pr-0.5">
-        <div className="flex-1 flex flex-col justify-center min-h-0">{children}</div>
+      {/* Scrollable Inner Stage (never clips top question banner when multi-team layout is tall) */}
+      <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-2.5 pr-0.5">
+        <div
+          className={`w-full shrink-0 ${
+            teamSession && teamSession.teamCount > 1 ? 'mt-0 mb-auto' : 'my-auto'
+          }`}
+        >
+          {children}
+        </div>
 
         {/* Gentle Feedback / Mascot Hint */}
         {showHint && hintText && !finished && (

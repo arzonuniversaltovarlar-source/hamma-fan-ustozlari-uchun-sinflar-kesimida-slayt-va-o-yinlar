@@ -8,6 +8,7 @@ import { generateDynamicMathQuestions } from '../utils/mathGenerator';
 import { gameMusic } from '../utils/music';
 import { shuffleArray, shuffleQuizQuestion } from '../utils/shuffle';
 import { playCorrect, playWrong } from '../utils/sound';
+import { CountingVisualGrid } from '../components/NaturalVisual';
 import { GameFinishModal } from './GameFinishModal';
 import { GameShell } from './GameShell';
 
@@ -112,7 +113,7 @@ export const TeamBattleGame: React.FC<Props> = ({
 
       setFeedback({
         type: 'correct',
-        message: `${team.emoji} ${team.name}: ${t.games.correctPraise[0]} ${getLocalizedText(current.explanation, lang)}`,
+        message: `${team.name}: ${t.games.correctPraise[0]} ${getLocalizedText(current.explanation, lang)}`,
       });
 
       window.setTimeout(() => {
@@ -132,7 +133,7 @@ export const TeamBattleGame: React.FC<Props> = ({
       setBlockedTeams(nextBlocked);
       setFeedback({
         type: 'wrong',
-        message: `${team.emoji} ${team.name}: ${t.games.tryAgain}`,
+        message: `${team.name}: ${t.games.tryAgain}`,
       });
       if (nextBlocked.every(Boolean)) {
         window.setTimeout(() => {
@@ -193,11 +194,11 @@ export const TeamBattleGame: React.FC<Props> = ({
               style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
             >
               {current.visualEmoji && current.visualCount && (
-                <div className="mb-1.5 flex flex-wrap items-center justify-center gap-1.5 text-2xl sm:text-3xl">
-                  {Array.from({ length: current.visualCount }).map((_, idx) => (
-                    <span key={idx}>{current.visualEmoji}</span>
-                  ))}
-                </div>
+                <CountingVisualGrid
+                  token={current.visualEmoji}
+                  count={current.visualCount}
+                  compact={teamCount > 1}
+                />
               )}
               <h2
                 className={`font-heading font-extrabold ${
@@ -227,7 +228,12 @@ export const TeamBattleGame: React.FC<Props> = ({
                         className="inline-flex items-center gap-1.5 font-heading text-sm sm:text-base font-extrabold truncate"
                         style={{ color: team.color }}
                       >
-                        <span>{team.emoji}</span>
+                        <span
+                          className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-white"
+                          style={{ backgroundColor: team.color }}
+                        >
+                          {tIdx + 1}
+                        </span>
                         <span className="truncate">{team.name}</span>
                       </span>
                       <span className="inline-flex items-center gap-1 font-heading text-base sm:text-lg font-extrabold tabular-nums shrink-0">

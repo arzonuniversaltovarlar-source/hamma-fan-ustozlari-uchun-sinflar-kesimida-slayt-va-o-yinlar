@@ -19,7 +19,7 @@ interface GameFinishModalProps {
   summaryText?: string;
 }
 
-const MEDALS = ['🥇', '🥈', '🥉'];
+const RANK_COLORS = ['#D97706', '#64748B', '#B45309'];
 
 export const GameFinishModal: React.FC<GameFinishModalProps> = ({
   stars,
@@ -116,15 +116,17 @@ export const GameFinishModal: React.FC<GameFinishModalProps> = ({
                 }}
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-lg font-extrabold w-6 text-center shrink-0">
-                    {MEDALS[rank] ?? `${rank + 1}`}
+                  <span
+                    className="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-black text-white shrink-0"
+                    style={{ backgroundColor: RANK_COLORS[rank] ?? '#94A3B8' }}
+                  >
+                    {rank + 1}
                   </span>
                   <span
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-sm text-white shrink-0"
+                    className="inline-flex h-4 w-4 rounded-full shrink-0"
                     style={{ backgroundColor: team.color }}
-                  >
-                    {team.emoji}
-                  </span>
+                    aria-hidden="true"
+                  />
                   <span className="font-heading text-sm sm:text-base font-extrabold truncate">
                     {team.name}
                   </span>
